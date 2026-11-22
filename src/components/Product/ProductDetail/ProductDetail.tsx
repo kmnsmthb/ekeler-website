@@ -53,7 +53,7 @@ function normalizeCustomFields(raw: unknown): Record<string, unknown> | unknown[
       return null;
     }
   }
-  return raw;
+  return raw as Record<string, unknown> | unknown[];
 }
 
 function parseCustomFields(raw: unknown, lang: string): Record<string, string>[] {
@@ -62,7 +62,7 @@ function parseCustomFields(raw: unknown, lang: string): Record<string, string>[]
 
   if (Array.isArray(parsed)) {
     return parsed
-      .filter((item): item is Record<string, string> => item && typeof item === 'object')
+      .filter((item): item is Record<string, string> => typeof item === 'object' && item !== null)
       .map(item => ({ label: String(item.label || item.key || ''), value: String(item.value || '') }));
   }
 
