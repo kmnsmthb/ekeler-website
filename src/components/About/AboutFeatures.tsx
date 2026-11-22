@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { useLanguage } from '../../context/LanguageContext';
 import { getImageUrl, hasSanityImage } from '../../sanity/client';
 
@@ -112,7 +112,7 @@ function AboutCompanyFeature({
         className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between"
       >
         {data.title && (
-          <h2 className="mb-6 rounded-full w-fit border border-neutral-300 px-4 py-1.5 font-inter text-xs font-medium tracking-wide text-neutral-500"  >
+          <h2 className="mb-6 rounded-full w-fit border border-neutral-300 px-4 py-1.5 font-inter text-xs font-medium tracking-wide text-neutral-600"  >
             {t(data.title)}
           </h2>
         )}
@@ -120,12 +120,12 @@ function AboutCompanyFeature({
         {(data.description || data.description_bottom) && (
           <div className="flex flex-col max-w-[490px]">
             {data.description && (
-              <p className="font-['Inter'] font-normal text-[14px] leading-[22px] text-neutral-500 text-start whitespace-pre-line px-4 md:px-0">
+              <p className="font-['Inter'] font-normal text-[14px] leading-[22px] text-neutral-600 text-start whitespace-pre-line px-4 md:px-0">
                 {t(data.description)}
               </p>
             )}
             {data.description_bottom && (
-              <p className="font-['Inter'] font-normal text-[14px] leading-[22px] text-neutral-500 text-start whitespace-pre-line mt-6 px-4 md:px-0">
+              <p className="font-['Inter'] font-normal text-[14px] leading-[22px] text-neutral-600 text-start whitespace-pre-line mt-6 px-4 md:px-0">
                 {t(data.description_bottom)}
               </p>
             )}

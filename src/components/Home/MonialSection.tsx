@@ -326,7 +326,7 @@ const TestimonialCard = React.memo(function TestimonialCard({
           <div className="text-[clamp(13px,0.8rem+0.1vw,15px)] font-medium text-stone-900">
             {safeText(testimonial.name)}
           </div>
-          <div className="text-[clamp(12px,0.75rem+0.1vw,14px)] text-stone-400">
+          <div className="text-[clamp(12px,0.75rem+0.1vw,14px)] text-stone-600">
             {safeText(testimonial.location)}
           </div>
         </div>

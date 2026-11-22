@@ -1,4 +1,4 @@
-import AnimatedImage from './AnimatedImage';
+﻿import AnimatedImage from './AnimatedImage';
 import React from "react";
 import yengillik_img from "../../assets/yengillik_img.webp";
 import yuqorimustahkamlik_img from "../../assets/yuqorimustahkamlik_img.webp";
@@ -115,7 +115,7 @@ const ProductsSection: React.FC<ProductsSectionProps> = ({ products = DEFAULT_PR
                 {product.description && (
                   <p
                     style={revealStyle(sectionReveal.visible, index * 120 + 200)}
-                    className="mb-2 w-full flex flex-wrap gap-x-[0.3em] break-words font-inter text-[13px] font-normal leading-[18px] text-neutral-500 md:mb-0 md:text-[clamp(13px,0.8rem+0.1vw,16px)] md:w-[450px] md:leading-[20px] overflow-hidden"
+                    className="mb-2 w-full flex flex-wrap gap-x-[0.3em] break-words font-inter text-[13px] font-normal leading-[18px] text-neutral-600 md:mb-0 md:text-[clamp(13px,0.8rem+0.1vw,16px)] md:w-[450px] md:leading-[20px] overflow-hidden"
                   >
                     {words.map((word, wIdx) => (
                       <span key={wIdx} className="overflow-hidden inline-block py-0.5">

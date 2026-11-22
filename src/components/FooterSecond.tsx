@@ -1,4 +1,4 @@
-// import React from "react";
+﻿// import React from "react";
 // import { ArrowUpRight, Phone, Mail, MapPin } from "lucide-react";
 // import backgroundImageUrl from "../assets/Footer_second.webp";
 // import { useLanguage } from "../context/LanguageContext";
@@ -81,7 +81,7 @@
 //               {safeNavLinks.length > 0 && (
 //                 <div>
 //                   {navLabel && (
-//                     <span className="font-inter font-normal text-[12px] leading-[16px] tracking-[-0.02em] sm:font-inter sm:text-[14px] sm:leading-[22px] text-stone-400 block mb-5">{t(navLabel)}</span>
+//                     <span className="font-inter font-normal text-[12px] leading-[16px] tracking-[-0.02em] sm:font-inter sm:text-[14px] sm:leading-[22px] text-stone-600 block mb-5">{t(navLabel)}</span>
 //                   )}
 //                   <ul className="space-y-4">
 //                     {safeNavLinks.map((link: FooterLink, i: number) => (
@@ -106,7 +106,7 @@
 //               {safeSocialLinks.length > 0 && (
 //                 <div>
 //                   {socialLabel && (
-//                     <span className="font-inter font-normal text-[12px] leading-[16px] tracking-[-0.02em] sm:font-inter sm:text-[14px] sm:leading-[22px] text-stone-400 block mb-5">{t(socialLabel)}</span>
+//                     <span className="font-inter font-normal text-[12px] leading-[16px] tracking-[-0.02em] sm:font-inter sm:text-[14px] sm:leading-[22px] text-stone-600 block mb-5">{t(socialLabel)}</span>
 //                   )}
 //                   <ul className="space-y-4">
 //                     {safeSocialLinks.map((link: FooterLink, i: number) => (
@@ -177,7 +177,7 @@
 
 //             <hr className="my-8 border-stone-100 sm:my-10" />
 
-//             <div className="flex flex-col items-center justify-between gap-4 text-center text-[13px] text-stone-400 sm:text-[14px] md:flex-row md:text-left">
+//             <div className="flex flex-col items-center justify-between gap-4 text-center text-[13px] text-stone-600 sm:text-[14px] md:flex-row md:text-left">
 //               {copyrightText && <span>{t(copyrightText)}</span>}
 //               {privacyPolicyLink && (
 //                 <a
@@ -297,7 +297,7 @@ const FooterSecond: React.FC = () => {
               {safeNavLinks.length > 0 && (
                 <div>
                   {navLabel && (
-                    <span className="font-inter font-normal text-[12px] leading-[16px] tracking-[-0.02em] sm:font-inter sm:text-[14px] sm:leading-[22px] text-stone-400 block mb-5">{t(navLabel)}</span>
+                    <span className="font-inter font-normal text-[12px] leading-[16px] tracking-[-0.02em] sm:font-inter sm:text-[14px] sm:leading-[22px] text-stone-600 block mb-5">{t(navLabel)}</span>
                   )}
                   <ul className="space-y-4">
                     {safeNavLinks.map((link: FooterLink, i: number) => (
@@ -327,7 +327,7 @@ const FooterSecond: React.FC = () => {
               {safeSocialLinks.length > 0 && (
                 <div>
                   {socialLabel && (
-                    <span className="font-inter font-normal text-[12px] leading-[16px] tracking-[-0.02em] sm:font-inter sm:text-[14px] sm:leading-[22px] text-stone-400 block mb-5">{t(socialLabel)}</span>
+                    <span className="font-inter font-normal text-[12px] leading-[16px] tracking-[-0.02em] sm:font-inter sm:text-[14px] sm:leading-[22px] text-stone-600 block mb-5">{t(socialLabel)}</span>
                   )}
                   <ul className="space-y-4">
                     {safeSocialLinks.map((link: FooterLink, i: number) => (
@@ -434,7 +434,7 @@ const FooterSecond: React.FC = () => {
 
             <hr className="my-8 border-stone-100 sm:my-10" />
 
-            <div className="flex flex-col items-center justify-between gap-4 text-center text-[13px] text-stone-400 sm:text-[14px] md:flex-row md:text-left">
+            <div className="flex flex-col items-center justify-between gap-4 text-center text-[13px] text-stone-600 sm:text-[14px] md:flex-row md:text-left">
               {copyrightText && <span>{t(copyrightText)}</span>}
               {privacyPolicyLink && (
                 <a

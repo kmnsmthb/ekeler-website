@@ -1,4 +1,4 @@
-// import React from 'react';
+﻿// import React from 'react';
 // import { useLanguage } from '../../context/LanguageContext';
 // import { getImageUrl, hasSanityImage } from '../../sanity/client';
 
@@ -97,7 +97,7 @@
 //           className="flex flex-col gap-4 justify-between items-start sm:flex-row"
 //         >
 //           {data.title1 && (
-//             <h2 className="mb-6 rounded-full border border-neutral-300 px-4 py-1.5 w-fit font-inter text-xs font-medium tracking-wide text-neutral-500" >
+//             <h2 className="mb-6 rounded-full border border-neutral-300 px-4 py-1.5 w-fit font-inter text-xs font-medium tracking-wide text-neutral-600" >
 //               {t(data.title1)}
 //             </h2>
 //           )}
@@ -146,7 +146,7 @@
 //       >
 //   {/* Chap: title */}
 //   {data.title2 && (
-//     <h2  className="mb-6 rounded-full w-fit border border-neutral-300 px-4 py-1.5 font-inter text-xs font-medium tracking-wide text-neutral-500" >
+//     <h2  className="mb-6 rounded-full w-fit border border-neutral-300 px-4 py-1.5 font-inter text-xs font-medium tracking-wide text-neutral-600" >
 //       {t(data.title2)}
 //     </h2>
 //   )}
@@ -291,7 +291,7 @@ function AboutCompanyBlock({
   if (!data) return null;
 
   const textClass =
-    "font-['Inter'] font-normal text-[14px] leading-[22px] text-neutral-500";
+    "font-['Inter'] font-normal text-[14px] leading-[22px] text-neutral-600";
 
   return (
     <div className="flex flex-col gap-7 md:gap-16">
@@ -360,7 +360,7 @@ function AboutCompanyBlock({
           className="flex flex-col gap-4 justify-between items-start mt-20 sm:flex-row"
         >
           {data.title1 && (
-            <h2 className="mb-6 rounded-full border border-neutral-300 px-4 py-1.5 w-fit font-inter text-xs font-medium tracking-wide text-neutral-500" >
+            <h2 className="mb-6 rounded-full border border-neutral-300 px-4 py-1.5 w-fit font-inter text-xs font-medium tracking-wide text-neutral-600" >
               {t(data.title1)}
             </h2>
           )}
@@ -420,7 +420,7 @@ function AboutCompanyBlock({
       >
   {/* Chap: title */}
   {data.title2 && (
-    <h2  className="mb-6 rounded-full w-fit border border-neutral-300 px-4 py-1.5 font-inter text-xs font-medium tracking-wide text-neutral-500" >
+    <h2  className="mb-6 rounded-full w-fit border border-neutral-300 px-4 py-1.5 font-inter text-xs font-medium tracking-wide text-neutral-600" >
       {t(data.title2)}
     </h2>
   )}

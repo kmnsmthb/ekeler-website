@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+﻿import React, { useEffect, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
 import FadeImage from "../../ui/FadeImage";
 import ProductSpecifications, { type ProductDetailData } from "./ProductSpecifications";
@@ -165,7 +165,7 @@ const ProductDetail: React.FC = () => {
             </h1>
 
             {p.short_description && (
-              <p className="text-[clamp(14px,0.85rem+0.1vw,16px)] text-neutral-500">
+              <p className="text-[clamp(14px,0.85rem+0.1vw,16px)] text-neutral-600">
                 {p.short_description}
               </p>
             )}

@@ -1,4 +1,4 @@
-import { Component, type ErrorInfo, type ReactNode } from 'react';
+﻿import { Component, type ErrorInfo, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 
 interface Props {
@@ -25,7 +25,7 @@ export class ErrorBoundary extends Component<Props, State> {
     if (this.state.hasError) {
       return this.props.fallback ?? (
         <div className="flex min-h-[60vh] flex-col items-center justify-center gap-6 px-4 text-center">
-          <p className="font-['Inter'] text-lg text-neutral-500">
+          <p className="font-['Inter'] text-lg text-neutral-600">
             Nimadir xato ketdi. Sahifani yangilang yoki bosh sahifaga qayting.
           </p>
           <Link

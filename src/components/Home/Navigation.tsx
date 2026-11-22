@@ -102,8 +102,8 @@ const LanguageSelect: React.FC<LanguageSelectProps> = ({ language, onChange, cla
                   type="button"
                   onClick={() => { onChange(opt.value); setIsOpen(false); }}
                   className={cn(
-                    'w-full rounded px-2 py-1 text-center font-["Inter"] text-[12px] leading-5 text-[#1B1D20] hover:bg-[#E88029]/10 hover:text-[#E88029]',
-                    language === opt.value && 'text-[#E88029]',
+                    'w-full rounded px-2 py-1 text-center font-["Inter"] text-[12px] leading-5 text-[#1B1D20] hover:bg-[#E88029]/10 hover:text-[#B05A0A]',
+                    language === opt.value && 'text-[#B05A0A]',
                   )}
                 >
                   {opt.label}
@@ -137,7 +137,7 @@ const NavLink = ({ to, children }: { to: string; children: React.ReactNode }) =>
 const NavLinkText = ({ label }: { label: string }) => (
   <>
     <span className="text-[#1B1D20] text-[clamp(13px,0.8rem+0.1vw,15px)] font-normal leading-[1.3em]">{label}</span>
-    <span className="text-[#E88029] text-[clamp(13px,0.8rem+0.1vw,15px)] font-medium leading-[1.3em]">{label}</span>
+    <span aria-hidden="true" className="text-[#E88029] text-[clamp(13px,0.8rem+0.1vw,15px)] font-medium leading-[1.3em]">{label}</span>
   </>
 )
 
@@ -235,7 +235,7 @@ const Navigation: React.FC<NavigationProps> = ({ showSpacer = true }) => {
 
           {/* Logo */}
           <Link to="/" onClick={close} className="flex items-center lg:justify-self-center">
-            <AnimatedImage src={logo} alt="Ekeler Logo" className="h-[clamp(24px,1.5rem+0.3vw,34px)] w-auto" />
+            <AnimatedImage src={logo} alt="Ekeler Logo" width="120" height="34" className="h-[clamp(24px,1.5rem+0.3vw,34px)] w-auto" />
           </Link>
 
           {/* Desktop: right column */}

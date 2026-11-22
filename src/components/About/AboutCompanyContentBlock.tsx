@@ -1,4 +1,4 @@
-// import React from 'react';
+﻿// import React from 'react';
 // import { useLanguage } from '../../context/LanguageContext';
 // import { getImageUrl, hasSanityImage } from '../../sanity/client';
 // import { Phone, Mail, MapPin } from 'lucide-react';
@@ -122,7 +122,7 @@
 
 //   if (!data) {
 //     return (
-//       <div className="text-neutral-500 font-['Inter'] text-sm">
+//       <div className="text-neutral-600 font-['Inter'] text-sm">
 //         {t({ ru: 'Контент пока не добавлен.', uz: 'Kontent hali qoʻshilmagan.', eng: 'Content not added yet.' })}
 //       </div>
 //     );
@@ -140,7 +140,7 @@
 //       <div className="flex flex-row items-start justify-between gap-4 sm:gap-6">
 //         {data.title && (
 //           <h1
-//             className="mb-6 rounded-full w-fit border border-neutral-300 px-4 py-1.5 font-inter text-xs font-medium tracking-wide text-neutral-500 shrink-0"
+//             className="mb-6 rounded-full w-fit border border-neutral-300 px-4 py-1.5 font-inter text-xs font-medium tracking-wide text-neutral-600 shrink-0"
 //             style={{ letterSpacing: '-0.02em' }}
 //           >
 //             {t(data.title)}
@@ -384,7 +384,7 @@ function AboutCompanyContentBlock({
 
   if (!data) {
     return (
-      <div className="text-neutral-500 font-['Inter'] text-sm">
+      <div className="text-neutral-600 font-['Inter'] text-sm">
         {t({ ru: 'Контент пока не добавлен.', uz: 'Kontent hali qoʻshilmagan.', eng: 'Content not added yet.' })}
       </div>
     );
@@ -401,7 +401,7 @@ function AboutCompanyContentBlock({
       <div className="flex flex-row items-start justify-between gap-4 sm:gap-6">
         {data.title && (
           <h1
-            className="mb-6 rounded-full w-fit border border-neutral-300 px-4 py-1.5 font-inter text-xs font-medium tracking-wide text-neutral-500 shrink-0"
+            className="mb-6 rounded-full w-fit border border-neutral-300 px-4 py-1.5 font-inter text-xs font-medium tracking-wide text-neutral-600 shrink-0"
             style={{ letterSpacing: '-0.02em' }}
           >
             {t(data.title)}

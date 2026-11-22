@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+﻿import React, { useMemo } from "react";
 import { useLanguage } from "../../context/LanguageContext";
 import { translations } from "../../locales/translations";
 import imageUrl from "../../assets/home_stat_img.webp";
@@ -86,7 +86,7 @@ const StatsSection: React.FC<StatsSectionProps> = ({
             <div
               ref={eyebrowReveal.ref}
               style={revealStyle(eyebrowReveal.visible, 0)}
-              className="mb-3 inline-flex w-fit items-center rounded-full border border-neutral-300 px-4 py-1.5 font-inter text-xs font-medium tracking-wide text-neutral-500 md:mb-6"
+              className="mb-3 inline-flex w-fit items-center rounded-full border border-neutral-300 px-4 py-1.5 font-inter text-xs font-medium tracking-wide text-neutral-600 md:mb-6"
             >
               {eyebrowText}
             </div>
@@ -133,7 +133,7 @@ const StatsSection: React.FC<StatsSectionProps> = ({
                   {t(stat.title)}
                 </div>
                 {stat.description && (
-                  <p className="w-full max-w-[170px] break-words text-[clamp(13px,0.8rem+0.1vw,14px)] leading-snug text-neutral-500">
+                  <p className="w-full max-w-[170px] break-words text-[clamp(13px,0.8rem+0.1vw,14px)] leading-snug text-neutral-600">
                     {t(stat.description)}
                   </p>
                 )}

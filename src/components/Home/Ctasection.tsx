@@ -1,4 +1,4 @@
-// import React, { useEffect, useMemo, useRef, useState } from "react";
+﻿// import React, { useEffect, useMemo, useRef, useState } from "react";
 // import { Link } from "react-router-dom";
 // import { ArrowUpRight } from "lucide-react";
 // import inpus_left_img from "../../assets/home_features_img.webp";
@@ -137,7 +137,7 @@
 
 //         {/* Badge + Title */}
 //         {badgeTextValue && (
-//           <span className="mt-4 mb-6 rounded-full border border-neutral-300 px-4 py-1.5 font-inter text-xs font-medium tracking-wide text-neutral-500">
+//           <span className="mt-4 mb-6 rounded-full border border-neutral-300 px-4 py-1.5 font-inter text-xs font-medium tracking-wide text-neutral-600">
 //             {badgeTextValue}
 //           </span>
 //         )}
@@ -350,7 +350,7 @@ const CtaSection: React.FC<CtaSectionProps> = ({
 
         {/* Badge + Title */}
         {badgeTextValue && (
-          <span className="mt-4 mb-6 rounded-full border border-neutral-300 px-4 py-1.5 font-inter text-xs font-medium tracking-wide text-neutral-500">
+          <span className="mt-4 mb-6 rounded-full border border-neutral-300 px-4 py-1.5 font-inter text-xs font-medium tracking-wide text-neutral-600">
             {badgeTextValue}
           </span>
         )}

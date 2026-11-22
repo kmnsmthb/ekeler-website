@@ -101,7 +101,7 @@ const ContactSection: React.FC<ContactSectionProps> = ({
             {eyebrowText && (
               <div
                 style={revealStyle(sectionReveal.visible, 0)}
-                className="mb-5 inline-flex w-fit items-center rounded-full border border-neutral-300 px-4 py-1.5 font-inter text-xs font-medium tracking-wide text-neutral-500"
+                className="mb-5 inline-flex w-fit items-center rounded-full border border-neutral-300 px-4 py-1.5 font-inter text-xs font-medium tracking-wide text-neutral-600"
               >
                 {eyebrowText}
               </div>

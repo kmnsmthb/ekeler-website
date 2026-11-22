@@ -1,4 +1,4 @@
-// import AnimatedImage from './AnimatedImage';
+﻿// import AnimatedImage from './AnimatedImage';
 // import React, { useEffect, useMemo, useRef, useState } from "react";
 // import { ArrowUpRight } from "lucide-react";
 // import { Link } from "react-router-dom";
@@ -100,7 +100,7 @@
 //       {/* Center text */}
 //       <div className="relative z-10 flex min-w-0 flex-1 flex-col items-center px-0 text-center sm:px-6 lg:px-[32px]">
 //         <span
-//           className="mb-6 rounded-full border border-neutral-300 px-4 py-1.5 font-inter text-xs font-medium tracking-wide text-neutral-500 transition-all duration-700 ease-out"
+//           className="mb-6 rounded-full border border-neutral-300 px-4 py-1.5 font-inter text-xs font-medium tracking-wide text-neutral-600 transition-all duration-700 ease-out"
 //           style={{
 //             opacity: inView ? 1 : 0,
 //             transform: inView ? "translateY(0)" : "translateY(14px)",
@@ -330,7 +330,7 @@ const AboutUs: React.FC<InpusSectionProps> = ({
       {/* Center text */}
       <div className="relative z-10 flex min-w-0 flex-1 flex-col items-center px-0 text-center sm:px-6 lg:px-[32px]">
         <span
-          className="mb-6 rounded-full border border-neutral-300 px-4 py-1.5 font-inter text-xs font-medium tracking-wide text-neutral-500 transition-all duration-700 ease-out"
+          className="mb-6 rounded-full border border-neutral-300 px-4 py-1.5 font-inter text-xs font-medium tracking-wide text-neutral-600 transition-all duration-700 ease-out"
           style={{
             opacity: inView ? 1 : 0,
             transform: inView ? "translateY(0)" : "translateY(14px)",

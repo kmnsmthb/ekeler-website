@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+﻿import React, { useEffect, useRef, useState } from 'react';
 import { useStickyColumn } from '../../hooks/useStickyColumn';
 import { getImageUrl } from '../../sanity/client';
 import { useLanguage } from '../../context/LanguageContext';
@@ -200,7 +200,7 @@ function AboutPage({
 
   if (!imageData && !contentData && !blockData && !featureData) {
     return (
-      <div className="max-w-[1440px] mx-auto px-4 md:px-8 py-24 text-center text-neutral-500 font-['Inter']">
+      <div className="max-w-[1440px] mx-auto px-4 md:px-8 py-24 text-center text-neutral-600 font-['Inter']">
         {t({ ru: 'Контент пока не добавлен. Создайте документы «About Company» в админке.', uz: 'Kontent hali qoʻshilmagan. Adminkada «About Company» hujjatlarini yarating.', eng: 'Content not added yet. Create «About Company» documents in the admin.' })}
       </div>
     );

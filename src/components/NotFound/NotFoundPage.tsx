@@ -22,6 +22,8 @@ export const NotFoundPage: React.FC = () => {
         <img
           src={subtract}
           alt="0"
+          width="148"
+          height="148"
           className="inline-block h-[0.7em] w-[0.7em] mx-1 align-middle"
           loading="eager"
           decoding="async"
@@ -30,6 +32,8 @@ export const NotFoundPage: React.FC = () => {
         <img
           src={subtract}
           alt="0"
+          width="148"
+          height="148"
           className="inline-block h-[0.7em] w-[0.7em] mx-1 align-middle"
           loading="eager"
           decoding="async"
@@ -38,6 +42,8 @@ export const NotFoundPage: React.FC = () => {
         <img
           src={subtract}
           alt="0"
+          width="148"
+          height="148"
           className="inline-block h-[0.7em] w-[0.7em] mx-1 align-middle"
           loading="eager"
           decoding="async"

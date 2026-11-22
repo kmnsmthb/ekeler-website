@@ -154,7 +154,7 @@ function IndustrialGalleryGrid({ items = DEFAULT_GALLERY, className = "" }: Indu
   const { t } = useLanguage();
   if (!items || items.length === 0) {
     return (
-      <div className="p-10 text-center rounded-2xl border border-dashed border-stone-300 text-stone-400">
+      <div className="p-10 text-center rounded-2xl border border-dashed border-stone-300 text-stone-600">
         {t({ ru: "Карты отсутствуют", uz: "Kарталар йўқ", eng: "No cards available" })}
       </div>
     );

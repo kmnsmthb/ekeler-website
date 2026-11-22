@@ -1,4 +1,4 @@
-import ProductImage from './ProductImage';
+﻿import ProductImage from './ProductImage';
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import inpus_left_img from "../../assets/redyImg_left.webp";
 import inpus_right_img from "../../assets/redyimg_right.webp";
@@ -111,7 +111,7 @@ const CatalogCtaSection: React.FC<CtaSectionProps> = ({
 
         {/* Badge + Title */}
         {badgeTextValue && (
-          <span className="mb-10 mt-4 rounded-full border border-neutral-300 px-4 py-1.5 font-inter text-xs font-medium tracking-wide text-neutral-500">
+          <span className="mb-10 mt-4 rounded-full border border-neutral-300 px-4 py-1.5 font-inter text-xs font-medium tracking-wide text-neutral-600">
             {badgeTextValue}
           </span>
         )}

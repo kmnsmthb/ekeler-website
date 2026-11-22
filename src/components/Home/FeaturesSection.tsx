@@ -1,4 +1,4 @@
-import AnimatedImage from './AnimatedImage';
+﻿import AnimatedImage from './AnimatedImage';
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import inpus_left_img from "../../assets/home_features_img.webp";
 import inpus_right_img from "../../assets/home_feature_secont_img.webp";
@@ -133,7 +133,7 @@ const FeaturesSection: React.FC<InpusSectionProps> = ({
         </div>
 
         {/* Badge + Title (hamma ekranlar uchun) */}
-        <span className="mt-4 mb-6 rounded-full border border-neutral-300 px-4 py-1.5 font-inter text-xs font-medium tracking-wide text-neutral-500">
+        <span className="mt-4 mb-6 rounded-full border border-neutral-300 px-4 py-1.5 font-inter text-xs font-medium tracking-wide text-neutral-600">
           {badgeTextValue}
         </span>
 

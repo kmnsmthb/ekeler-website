@@ -71,7 +71,7 @@ const AnimatedTextLink: FC<AnimatedTextLinkProps> = ({
         <span className={`block whitespace-nowrap font-inter font-normal tracking-[-0.02em] leading-[1.5em] text-[#1B1D20] ${textClassName}`}>
           {label}
         </span>
-        <span className={`block whitespace-nowrap font-inter font-medium tracking-[-0.02em] leading-[1.5em] text-[#E88029] ${textClassName}`}>
+        <span aria-hidden="true" className={`block whitespace-nowrap font-inter font-medium tracking-[-0.02em] leading-[1.5em] text-[#E88029] ${textClassName}`}>
           {label}
         </span>
       </div>
@@ -168,7 +168,7 @@ const Footer: React.FC<FooterProps> = ({
               {/* Nav links */}
               {(navLinks || []).length > 0 && (
                 <div>
-                  {navLabelText && <span className="font-inter font-normal text-[12px] leading-[16px] tracking-[-0.02em] sm:font-inter sm:text-[14px] sm:leading-[22px] text-stone-400 block mb-5">{navLabelText}</span>}
+                  {navLabelText && <span className="font-inter font-normal text-[12px] leading-[16px] tracking-[-0.02em] sm:font-inter sm:text-[14px] sm:leading-[22px] text-stone-600 block mb-5">{navLabelText}</span>}
                   <ul className="space-y-4">
                     {(navLinks || []).map((link) => (
                       <li key={link.href}>
@@ -187,7 +187,7 @@ const Footer: React.FC<FooterProps> = ({
               {/* Social links */}
               {(socialLinks || []).length > 0 && (
                 <div>
-                  {socialLabelText && <span className="font-inter font-normal text-[12px] leading-[16px] tracking-[-0.02em] sm:font-inter sm:text-[14px] sm:leading-[22px] text-stone-400 block mb-5">{socialLabelText}</span>}
+                  {socialLabelText && <span className="font-inter font-normal text-[12px] leading-[16px] tracking-[-0.02em] sm:font-inter sm:text-[14px] sm:leading-[22px] text-stone-600 block mb-5">{socialLabelText}</span>}
                   <ul className="space-y-4">
                     {(socialLinks || []).map((link) => (
                       <li key={link.href}>
@@ -259,7 +259,7 @@ const Footer: React.FC<FooterProps> = ({
             <hr className="my-8 border-stone-100 sm:my-10" />
 
             {/* Bottom bar */}
-            <div className="flex flex-col items-center justify-between gap-4 text-center text-[clamp(12px,0.75rem+0.1vw,14px)] text-stone-400 md:flex-row md:text-left">
+            <div className="flex flex-col items-center justify-between gap-4 text-center text-[clamp(12px,0.75rem+0.1vw,14px)] text-stone-600 md:flex-row md:text-left">
               {copyrightTextValue && <span>{copyrightTextValue}</span>}
               {privacyPolicyLink && (
                 <Link to={privacyPolicyLink} className="underline underline-offset-2 text-[#1B1D20] transition-colors duration-300 hover:text-[#E88029]">
