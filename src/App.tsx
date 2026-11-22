@@ -1,5 +1,9 @@
 import { Suspense, lazy } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
+import AboutPageSkeleton from "./components/Skeleton/AboutPageSkeleton";
+import ProductsPageSkeleton from "./components/Skeleton/ProductsPageSkeleton";
+import ProductDetailSkeleton from "./components/Skeleton/ProductDetailSkeleton";
+import { Skeleton } from "./components/Skeleton/Skeleton";
 import Navigation from "./components/Home/Navigation";
 import AboutUs from "./components/Home/AboutUs";
 import Statsection from "./components/Home/Statsection";
@@ -81,7 +85,7 @@ function App() {
           <Route
             path="/about"
             element={
-              <Suspense fallback={null}>
+              <Suspense fallback={<AboutPageSkeleton />}>
                 <>
                   <div className="p-2 w-full min-h-screen">
                     <Navigation />
@@ -99,7 +103,7 @@ function App() {
           <Route
             path="/products"
             element={
-              <Suspense fallback={null}>
+              <Suspense fallback={<ProductsPageSkeleton />}>
                 <>
                   <div className="p-2 w-full min-h-screen">
                     <div className="h-[65px] lg:hidden" aria-hidden="true" />
@@ -120,7 +124,7 @@ function App() {
           <Route
             path="/products/:slug"
             element={
-              <Suspense fallback={null}>
+              <Suspense fallback={<ProductDetailSkeleton />}>
                 <>
                   <div className="p-2 w-full min-h-screen">
                     <Navigation />
@@ -139,7 +143,7 @@ function App() {
           <Route
             path="/industries"
             element={
-              <Suspense fallback={null}>
+              <Suspense fallback={<Skeleton height="100vh" rounded="0" />}>
                 <>
                   <div className="px-2 pt-2 w-full">
                     <div className="h-[65px] lg:hidden" aria-hidden="true" />
@@ -148,7 +152,7 @@ function App() {
                   </div>
                   <div className="px-6 w-full min-h-screen bg-[#FFF7F0]">
                     <ServiceCtaSection />
-                    <Suspense fallback={null}><GalleryCard /></Suspense>
+                    <Suspense fallback={<Skeleton height="400px" rounded="16px" />}><GalleryCard /></Suspense>
                   </div>
                   <FooterSecond />
                 </>
@@ -160,7 +164,7 @@ function App() {
           <Route
             path="/contact-us"
             element={
-              <Suspense fallback={null}>
+              <Suspense fallback={<Skeleton height="100vh" rounded="0" />}>
                 <>
                   <div className="p-2 w-full min-h-screen">
                     <Navigation />
@@ -176,13 +180,13 @@ function App() {
           {/* PRIVACY POLICY */}
           <Route
             path="/privacy-policy"
-            element={<Suspense fallback={null}><PrivacyPolicyPage /></Suspense>}
+            element={<Suspense fallback={<Skeleton height="100vh" rounded="0" />}><PrivacyPolicyPage /></Suspense>}
           />
 
           {/* TERMS OF USE */}
           <Route
             path="/terms-of-use"
-            element={<Suspense fallback={null}><TermsOfUsePage /></Suspense>}
+            element={<Suspense fallback={<Skeleton height="100vh" rounded="0" />}><TermsOfUsePage /></Suspense>}
           />
 
           {/* 404 */}

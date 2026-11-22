@@ -1,12 +1,22 @@
+const ALLOWED_ORIGINS = [
+  'https://ekeler-website.vercel.app',
+  'https://ekeler.uz',
+  'https://www.ekeler.uz',
+];
+
 const escapeMd = (text: string) =>
   text.replace(/([_\*\[\]\(\)~`>#+\-=|\{\}\.!])/g, '\\$1');
 
 const cleanPhone = (phone: string) => phone.replace(/[^0-9+]/g, '');
 
 export default async function handler(req: any, res: any) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
+  const origin = req.headers['origin'] || '';
+  const allowedOrigin = ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0];
+
+  res.setHeader('Access-Control-Allow-Origin', allowedOrigin);
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  res.setHeader('Vary', 'Origin');
 
   if (req.method === 'OPTIONS') {
     res.status(200).end();
@@ -15,6 +25,15 @@ export default async function handler(req: any, res: any) {
 
   if (req.method !== 'POST') {
     res.status(405).json({ ok: false, error: 'Method not allowed' });
+    return;
+  }
+
+  const token = process.env.TELEGRAM_BOT_TOKEN;
+  const chatId = process.env.TELEGRAM_CHAT_ID;
+
+  if (!token || !chatId) {
+    console.error('[Telegram] missing env vars TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID');
+    res.status(500).json({ ok: false, error: 'Server misconfiguration' });
     return;
   }
 
@@ -30,10 +49,7 @@ export default async function handler(req: any, res: any) {
     `📝 *Tavsif:* ${escapeMd(String(description || '-'))}`,
   ].join('\n');
 
-  const token = process.env.TELEGRAM_BOT_TOKEN || '8608889308:AAFGMWlAUnJVuSXVb6Jc6lgTG9XixWKDYXk';
-  const chatId = process.env.TELEGRAM_CHAT_ID || '-5497877953';
-
-  console.log('[Telegram] sending to chat', chatId, 'payload:', { firstName, lastName, company, phone, description, language });
+  console.log('[Telegram] sending to chat', chatId, 'lang:', language);
 
   try {
     const telegramRes = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
@@ -46,7 +62,6 @@ export default async function handler(req: any, res: any) {
       }),
     });
     const data = (await telegramRes.json()) as { ok: boolean; description?: string };
-    console.log('[Telegram] response:', data);
     if (!telegramRes.ok || !data.ok) {
       res.status(500).json({ ok: false, error: data.description || 'Telegram error' });
       return;
