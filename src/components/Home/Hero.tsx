@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { Phone, Mail, ArrowUpRight } from 'lucide-react'
 import { useLanguage } from '../../context/LanguageContext'
 import { translations } from '../../locales/translations'
@@ -100,8 +101,8 @@ const Hero: React.FC<HeroProps> = ({
           ))}
         </h1>
 
-        <a
-          href={buttonHref}
+        <Link
+          to={buttonHref}
           className="contact-item group relative mt-[clamp(16px,1rem+1vw,32px)] inline-flex h-auto min-h-[44px] w-fit max-w-[560px] cursor-pointer flex-col items-start pb-2"
         >
           <span className="flex min-h-[44px] items-center gap-[20px] font-['Inter'] text-[clamp(14px,0.85rem+0.2vw,17px)] text-[#FFFFFF]">
@@ -118,7 +119,7 @@ const Hero: React.FC<HeroProps> = ({
           </span>
           <span className="absolute bottom-0 left-0 h-[1px] w-full bg-[#ECECEC]/40 transition-colors duration-500 group-hover:bg-transparent" />
           <span className="absolute bottom-0 left-0 h-[1.5px] w-full origin-left scale-x-0 bg-white transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:scale-x-100 shadow-[0_0_12px_rgba(255,255,255,0.6)]" />
-        </a>
+        </Link>
       </div>
 
       {/* Contact info */}

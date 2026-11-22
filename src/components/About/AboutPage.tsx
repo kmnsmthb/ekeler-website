@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useStickyColumn } from '../../hooks/useStickyColumn';
 import { getImageUrl } from '../../sanity/client';
 import { useLanguage } from '../../context/LanguageContext';

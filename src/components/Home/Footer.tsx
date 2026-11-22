@@ -33,7 +33,7 @@
 // // }
 
 // // const DEFAULT_NAV_LINKS: FooterLink[] = [
-// //   { label: { ru: "Главная", uz: "Bosh sahifa", eng: "Home" }, href: "/home" },
+// //   { label: { ru: "Главная", uz: "Bosh sahifa", eng: "Home" }, href: "/" },
 // //   { label: { ru: "Продукты", uz: "Mahsulotlar", eng: "Products" }, href: "/products" },
 // //   { label: { ru: "Отрасли", uz: "Tarmoqlar", eng: "Industries" }, href: "/industries" },
 // //   { label: { ru: "Контакты", uz: "Kontaktlar", eng: "Contact" }, href: "/contact-us" },
@@ -252,7 +252,7 @@
 // }
 
 // const DEFAULT_NAV_LINKS: FooterLink[] = [
-//   { label: { ru: "Главная", uz: "Bosh sahifa", eng: "Home" }, href: "/home" },
+//   { label: { ru: "Главная", uz: "Bosh sahifa", eng: "Home" }, href: "/" },
 //   { label: { ru: "Продукты", uz: "Mahsulotlar", eng: "Products" }, href: "/products" },
 //   { label: { ru: "Отрасли", uz: "Tarmoqlar", eng: "Industries" }, href: "/industries" },
 //   { label: { ru: "Контакты", uz: "Kontaktlar", eng: "Contact" }, href: "/contact-us" },
@@ -544,7 +544,7 @@ interface FooterProps {
 }
 
 const DEFAULT_NAV_LINKS: FooterLink[] = [
-  { label: { ru: "Главная", uz: "Bosh sahifa", eng: "Home" }, href: "/home" },
+  { label: { ru: "Главная", uz: "Bosh sahifa", eng: "Home" }, href: "/" },
   { label: { ru: "Продукты", uz: "Mahsulotlar", eng: "Products" }, href: "/products" },
   { label: { ru: "Отрасли", uz: "Tarmoqlar", eng: "Industries" }, href: "/industries" },
   { label: { ru: "Контакты", uz: "Kontaktlar", eng: "Contact" }, href: "/contact-us" },
