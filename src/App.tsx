@@ -1,5 +1,7 @@
 import { Suspense, lazy } from "react";
 import { Routes, Route } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
+import SEO from "./components/SEO/SEO";
 import "./App.css";
 import AboutPageSkeleton from "./components/Skeleton/AboutPageSkeleton";
 import ProductsPageSkeleton from "./components/Skeleton/ProductsPageSkeleton";
@@ -45,6 +47,31 @@ function App() {
             path="/"
             element={
               <>
+                <SEO
+                  title="Ekeler — Gofrokarton va qadoqlash yechimlari"
+                  description="Ekeler — O'zbekistonda ishlab chiqarilgan sifatli gofrokarton va qadoqlash mahsulotlari. Tez yetkazib berish, individual o'lchamlar, 100 000 dona/oy."
+                  canonical="/"
+                />
+                <Helmet>
+                  <script type="application/ld+json">{JSON.stringify({
+                    "@context": "https://schema.org",
+                    "@type": "LocalBusiness",
+                    "name": "Ekeler",
+                    "description": "O'zbekistonda ishlab chiqarilgan gofrokarton va qadoqlash mahsulotlari",
+                    "url": "https://ekeler.uz",
+                    "telephone": "+998908088789",
+                    "email": "info@ekeler.uz",
+                    "address": {
+                      "@type": "PostalAddress",
+                      "streetAddress": "Amir Temur 53",
+                      "addressLocality": "Toshkent",
+                      "addressCountry": "UZ"
+                    },
+                    "image": "https://ekeler.uz/og-image.png",
+                    "foundingDate": "2020",
+                    "areaServed": "UZ"
+                  })}</script>
+                </Helmet>
                 <div className="p-2 w-full min-h-screen">
                     {/* Mobile spacer: nav is `fixed` on mobile so Hero doesn't slip under it */}
                     <div className="h-[65px] lg:hidden" aria-hidden="true" />
@@ -82,6 +109,11 @@ function App() {
             element={
               <Suspense fallback={<AboutPageSkeleton />}>
                 <>
+                  <SEO
+                    title="Biz haqimizda — Ekeler"
+                    description="Ekeler — 2020-yilda tashkil topgan, O'zbekistonda sota kartonni birinchi ishlab chiqargan kompaniya. Mahalliy ishlab chiqarish, tez yetkazib berish."
+                    canonical="/about"
+                  />
                   <div className="p-2 w-full min-h-screen">
                     <Navigation />
                     <AboutPage />
@@ -100,6 +132,11 @@ function App() {
             element={
               <Suspense fallback={<ProductsPageSkeleton />}>
                 <>
+                  <SEO
+                    title="Mahsulotlar — Ekeler"
+                    description="Ekeler gofrokarton mahsulotlari katalogi. Standart va individual o'lchamdagi qadoqlash yechimlari. 2–3 kun ichida yetkazib berish."
+                    canonical="/products"
+                  />
                   <div className="p-2 w-full min-h-screen">
                     <div className="h-[65px] lg:hidden" aria-hidden="true" />
                     <ProductHero />
@@ -140,6 +177,11 @@ function App() {
             element={
               <Suspense fallback={<Skeleton height="100vh" rounded="0" />}>
                 <>
+                  <SEO
+                    title="Tarmoqlar — Ekeler"
+                    description="Ekeler gofrokarton yechimlari qo'llaniladigan tarmoqlar: logistika, mebel ishlab chiqarish, oziq-ovqat sanoati va boshqalar."
+                    canonical="/industries"
+                  />
                   <div className="px-2 pt-2 w-full">
                     <div className="h-[65px] lg:hidden" aria-hidden="true" />
                     <ServiceHero/>
@@ -161,6 +203,11 @@ function App() {
             element={
               <Suspense fallback={<Skeleton height="100vh" rounded="0" />}>
                 <>
+                  <SEO
+                    title="Aloqa — Ekeler"
+                    description="Ekeler bilan bog'laning: +998 90 808-87-89, info@ekeler.uz. Amir Temur 53, Toshkent. Buyurtma berish va konsultatsiya uchun murojaat qiling."
+                    canonical="/contact-us"
+                  />
                   <div className="p-2 w-full min-h-screen">
                     <Navigation />
                     <ContactPage />
@@ -175,13 +222,27 @@ function App() {
           {/* PRIVACY POLICY */}
           <Route
             path="/privacy-policy"
-            element={<Suspense fallback={<Skeleton height="100vh" rounded="0" />}><PrivacyPolicyPage /></Suspense>}
+            element={
+              <Suspense fallback={<Skeleton height="100vh" rounded="0" />}>
+                <>
+                  <SEO title="Maxfiylik siyosati — Ekeler" description="Ekeler veb-saytining maxfiylik siyosati." canonical="/privacy-policy" noindex />
+                  <PrivacyPolicyPage />
+                </>
+              </Suspense>
+            }
           />
 
           {/* TERMS OF USE */}
           <Route
             path="/terms-of-use"
-            element={<Suspense fallback={<Skeleton height="100vh" rounded="0" />}><TermsOfUsePage /></Suspense>}
+            element={
+              <Suspense fallback={<Skeleton height="100vh" rounded="0" />}>
+                <>
+                  <SEO title="Foydalanish shartlari — Ekeler" description="Ekeler veb-saytining foydalanish shartlari." canonical="/terms-of-use" noindex />
+                  <TermsOfUsePage />
+                </>
+              </Suspense>
+            }
           />
 
           {/* 404 */}
