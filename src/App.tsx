@@ -2,6 +2,7 @@ import { Suspense, lazy } from "react";
 import { Routes, Route } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import SEO from "./components/SEO/SEO";
+import { ErrorBoundary } from "./components/ErrorBoundary/ErrorBoundary";
 import "./App.css";
 import AboutPageSkeleton from "./components/Skeleton/AboutPageSkeleton";
 import ProductsPageSkeleton from "./components/Skeleton/ProductsPageSkeleton";
@@ -107,22 +108,24 @@ function App() {
           <Route
             path="/about"
             element={
-              <Suspense fallback={<AboutPageSkeleton />}>
-                <>
-                  <SEO
-                    title="Biz haqimizda — Ekeler"
-                    description="Ekeler — 2020-yilda tashkil topgan, O'zbekistonda sota kartonni birinchi ishlab chiqargan kompaniya. Mahalliy ishlab chiqarish, tez yetkazib berish."
-                    canonical="/about"
-                  />
-                  <div className="p-2 w-full min-h-screen">
-                    <Navigation />
-                    <AboutPage />
-                    <MonialsSection />
-                    <InpusSection buttonLink="/contact-us" />
-                  </div>
-                  <FooterSecond />
-                </>
-              </Suspense>
+              <ErrorBoundary>
+                <Suspense fallback={<AboutPageSkeleton />}>
+                  <>
+                    <SEO
+                      title="Biz haqimizda — Ekeler"
+                      description="Ekeler — 2020-yilda tashkil topgan, O'zbekistonda sota kartonni birinchi ishlab chiqargan kompaniya. Mahalliy ishlab chiqarish, tez yetkazib berish."
+                      canonical="/about"
+                    />
+                    <div className="p-2 w-full min-h-screen">
+                      <Navigation />
+                      <AboutPage />
+                      <MonialsSection />
+                      <InpusSection buttonLink="/contact-us" />
+                    </div>
+                    <FooterSecond />
+                  </>
+                </Suspense>
+              </ErrorBoundary>
             }
           />
 
@@ -130,25 +133,27 @@ function App() {
           <Route
             path="/products"
             element={
-              <Suspense fallback={<ProductsPageSkeleton />}>
-                <>
-                  <SEO
-                    title="Mahsulotlar — Ekeler"
-                    description="Ekeler gofrokarton mahsulotlari katalogi. Standart va individual o'lchamdagi qadoqlash yechimlari. 2–3 kun ichida yetkazib berish."
-                    canonical="/products"
-                  />
-                  <div className="p-2 w-full min-h-screen">
-                    <div className="h-[65px] lg:hidden" aria-hidden="true" />
-                    <ProductHero />
-                    <Navigation showSpacer={false} />
-                    <CatalogCtaSection />
-                    <ProductGrid />
-                    <MonialsSection />
-                    <InpusSection buttonLink="/contact-us" />
-                  </div>
-                  <FooterSecond />
-                </>
-              </Suspense>
+              <ErrorBoundary>
+                <Suspense fallback={<ProductsPageSkeleton />}>
+                  <>
+                    <SEO
+                      title="Mahsulotlar — Ekeler"
+                      description="Ekeler gofrokarton mahsulotlari katalogi. Standart va individual o'lchamdagi qadoqlash yechimlari. 2–3 kun ichida yetkazib berish."
+                      canonical="/products"
+                    />
+                    <div className="p-2 w-full min-h-screen">
+                      <div className="h-[65px] lg:hidden" aria-hidden="true" />
+                      <ProductHero />
+                      <Navigation showSpacer={false} />
+                      <CatalogCtaSection />
+                      <ProductGrid />
+                      <MonialsSection />
+                      <InpusSection buttonLink="/contact-us" />
+                    </div>
+                    <FooterSecond />
+                  </>
+                </Suspense>
+              </ErrorBoundary>
             }
           />
 
@@ -156,18 +161,20 @@ function App() {
           <Route
             path="/products/:slug"
             element={
-              <Suspense fallback={<ProductDetailSkeleton />}>
-                <>
-                  <div className="p-2 w-full min-h-screen">
-                    <Navigation />
-                    <ProductDetail />
-                    <FeaturesSection/>
-                    <ProductRelativeCard/>
-                    <ContactSection/>
-                  </div>
-                  <FooterSecond />
-                </>
-              </Suspense>
+              <ErrorBoundary>
+                <Suspense fallback={<ProductDetailSkeleton />}>
+                  <>
+                    <div className="p-2 w-full min-h-screen">
+                      <Navigation />
+                      <ProductDetail />
+                      <FeaturesSection/>
+                      <ProductRelativeCard/>
+                      <ContactSection/>
+                    </div>
+                    <FooterSecond />
+                  </>
+                </Suspense>
+              </ErrorBoundary>
             }
           />
 
@@ -175,25 +182,27 @@ function App() {
           <Route
             path="/industries"
             element={
-              <Suspense fallback={<Skeleton height="100vh" rounded="0" />}>
-                <>
-                  <SEO
-                    title="Tarmoqlar — Ekeler"
-                    description="Ekeler gofrokarton yechimlari qo'llaniladigan tarmoqlar: logistika, mebel ishlab chiqarish, oziq-ovqat sanoati va boshqalar."
-                    canonical="/industries"
-                  />
-                  <div className="px-2 pt-2 w-full">
-                    <div className="h-[65px] lg:hidden" aria-hidden="true" />
-                    <ServiceHero/>
-                    <Navigation showSpacer={false} />
-                  </div>
-                  <div className="px-6 w-full min-h-screen bg-[#FFF7F0]">
-                    <ServiceCtaSection />
-                    <Suspense fallback={<Skeleton height="400px" rounded="16px" />}><GalleryCard /></Suspense>
-                  </div>
-                  <FooterSecond />
-                </>
-              </Suspense>
+              <ErrorBoundary>
+                <Suspense fallback={<Skeleton height="100vh" rounded="0" />}>
+                  <>
+                    <SEO
+                      title="Tarmoqlar — Ekeler"
+                      description="Ekeler gofrokarton yechimlari qo'llaniladigan tarmoqlar: logistika, mebel ishlab chiqarish, oziq-ovqat sanoati va boshqalar."
+                      canonical="/industries"
+                    />
+                    <div className="px-2 pt-2 w-full">
+                      <div className="h-[65px] lg:hidden" aria-hidden="true" />
+                      <ServiceHero/>
+                      <Navigation showSpacer={false} />
+                    </div>
+                    <div className="px-6 w-full min-h-screen bg-[#FFF7F0]">
+                      <ServiceCtaSection />
+                      <Suspense fallback={<Skeleton height="400px" rounded="16px" />}><GalleryCard /></Suspense>
+                    </div>
+                    <FooterSecond />
+                  </>
+                </Suspense>
+              </ErrorBoundary>
             }
           />
 
@@ -201,21 +210,23 @@ function App() {
           <Route
             path="/contact-us"
             element={
-              <Suspense fallback={<Skeleton height="100vh" rounded="0" />}>
-                <>
-                  <SEO
-                    title="Aloqa — Ekeler"
-                    description="Ekeler bilan bog'laning: +998 90 808-87-89, info@ekeler.uz. Amir Temur 53, Toshkent. Buyurtma berish va konsultatsiya uchun murojaat qiling."
-                    canonical="/contact-us"
-                  />
-                  <div className="p-2 w-full min-h-screen">
-                    <Navigation />
-                    <ContactPage />
-                    <ContactInfo/>
-                  </div>
-                  <FooterSecond />
-                </>
-              </Suspense>
+              <ErrorBoundary>
+                <Suspense fallback={<Skeleton height="100vh" rounded="0" />}>
+                  <>
+                    <SEO
+                      title="Aloqa — Ekeler"
+                      description="Ekeler bilan bog'laning: +998 90 808-87-89, info@ekeler.uz. Amir Temur 53, Toshkent. Buyurtma berish va konsultatsiya uchun murojaat qiling."
+                      canonical="/contact-us"
+                    />
+                    <div className="p-2 w-full min-h-screen">
+                      <Navigation />
+                      <ContactPage />
+                      <ContactInfo/>
+                    </div>
+                    <FooterSecond />
+                  </>
+                </Suspense>
+              </ErrorBoundary>
             }
           />
 
