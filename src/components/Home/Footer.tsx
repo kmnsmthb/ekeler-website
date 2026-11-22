@@ -171,7 +171,7 @@ const Footer: React.FC<FooterProps> = ({
                   {navLabelText && <span className="font-inter font-normal text-[12px] leading-[16px] tracking-[-0.02em] sm:font-inter sm:text-[14px] sm:leading-[22px] text-stone-400 block mb-5">{navLabelText}</span>}
                   <ul className="space-y-4">
                     {(navLinks || []).map((link) => (
-                      <li key={link.label?.ru || link.href}>
+                      <li key={link.href}>
                         <AnimatedTextLink
                           href={link.href}
                           label={t(link.label)}
@@ -190,7 +190,7 @@ const Footer: React.FC<FooterProps> = ({
                   {socialLabelText && <span className="font-inter font-normal text-[12px] leading-[16px] tracking-[-0.02em] sm:font-inter sm:text-[14px] sm:leading-[22px] text-stone-400 block mb-5">{socialLabelText}</span>}
                   <ul className="space-y-4">
                     {(socialLinks || []).map((link) => (
-                      <li key={link.label?.ru || link.href}>
+                      <li key={link.href}>
                         <AnimatedTextLink
                           href={link.href}
                           label={t(link.label)}
