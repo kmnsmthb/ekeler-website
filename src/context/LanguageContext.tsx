@@ -1,35 +1,39 @@
 import React, { createContext, useContext, useState } from 'react';
 
 export type Language = 'ru' | 'uz' | 'eng';
+export type LocalizedString = string | Partial<Record<Language, string>>;
 
 interface LanguageContextType {
   language: Language;
   setLanguage: (lang: Language) => void;
-  // A helper to safely extract localized string
-  t: (obj: any) => string;
+  t: (obj: LocalizedString | null | undefined) => string;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  // Initialize from localStorage or default to 'uz'
   const [language, setLanguageState] = useState<Language>(() => {
-    const saved = localStorage.getItem('app_language');
-    if (saved === 'ru' || saved === 'uz' || saved === 'eng') {
-      return saved;
+    try {
+      const saved = localStorage.getItem('app_language');
+      if (saved === 'ru' || saved === 'uz' || saved === 'eng') return saved;
+    } catch {
+      // localStorage unavailable (private browsing, security policy)
     }
     return 'uz';
   });
 
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
-    localStorage.setItem('app_language', lang);
+    try {
+      localStorage.setItem('app_language', lang);
+    } catch {
+      // ignore
+    }
   };
 
-  const t = (obj: any): string => {
+  const t = (obj: LocalizedString | null | undefined): string => {
     if (!obj) return '';
     if (typeof obj === 'string') return obj;
-    // Return requested language, fallback to 'ru', then to whatever string value it finds
     return obj[language] || obj.ru || obj.eng || obj.uz || '';
   };
 

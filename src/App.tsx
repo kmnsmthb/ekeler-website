@@ -1,5 +1,6 @@
 import { Suspense, lazy } from "react";
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
+import "./App.css";
 import AboutPageSkeleton from "./components/Skeleton/AboutPageSkeleton";
 import ProductsPageSkeleton from "./components/Skeleton/ProductsPageSkeleton";
 import ProductDetailSkeleton from "./components/Skeleton/ProductDetailSkeleton";
@@ -10,10 +11,6 @@ import Statsection from "./components/Home/Statsection";
 import InpusSection from "./components/Home/ScameTypes";
 import Footer from "./components/Home/Footer";
 import ProductsSection from "./components/Home/ProductsSection";
-const CtaSection = lazy(() => import("./components/Home/Ctasection"));
-const GalleryCard = lazy(() => import("./components/Home/IndustrialGalery"));
-const MonialsSection = lazy(() => import("./components/Home/MonialSection"));
-import "./App.css";
 import homeHeroBg from "./assets/Home_hero_bg.webp";
 import Hero from "./components/Home/Hero";
 import HomeContactSection from "./components/Home/ContactSection";
@@ -23,6 +20,9 @@ import FooterSecond from "./components/FooterSecond";
 import ContactInfo from "./components/Contact/ContactInfo";
 import NotFoundPage from "./components/NotFound/NotFoundPage";
 
+const CtaSection = lazy(() => import("./components/Home/Ctasection"));
+const GalleryCard = lazy(() => import("./components/Home/IndustrialGalery"));
+const MonialsSection = lazy(() => import("./components/Home/MonialSection"));
 const AboutPage = lazy(() => import("./components/About/AboutPage"));
 const ContactPage = lazy(() => import("./components/Contact/ContactPage"));
 const ProductHero = lazy(() => import("./components/Product/ProductHero"));
@@ -40,26 +40,21 @@ function App() {
     <>
       <div className="w-full overflow-x-clip">
         <Routes>
-          {/* ROOT REDIRECT */}
-          <Route path="/" element={<Navigate to="/home" replace />} />
-
           {/* HOME */}
           <Route
-            path="/home"
+            path="/"
             element={
               <>
                 <div className="p-2 w-full min-h-screen">
-                    {/* Mobil spacer: nav mobilda `fixed` bo'lgani uchun Hero
-                        uning ostiga kirib ketmasligi kerak. */}
+                    {/* Mobile spacer: nav is `fixed` on mobile so Hero doesn't slip under it */}
                     <div className="h-[65px] lg:hidden" aria-hidden="true" />
 
                     <Hero backgroundImage={homeHeroBg} />
 
-                    {/* Nav DOM'da Hero'dan keyin: desktopda nav hero tagida ko'rinadi. */}
+                    {/* Nav in DOM after Hero: on desktop the nav appears below the hero */}
                     <Navigation showSpacer={false} />
 
                     <AboutUs />
-                     {/* <InpusSection /> */}
 
                     <Statsection />
 

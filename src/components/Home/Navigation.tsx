@@ -234,7 +234,7 @@ const Navigation: React.FC<NavigationProps> = ({ showSpacer = true }) => {
           </ul>
 
           {/* Logo */}
-          <Link to="/home" onClick={close} className="flex items-center lg:justify-self-center">
+          <Link to="/" onClick={close} className="flex items-center lg:justify-self-center">
             <AnimatedImage src={logo} alt="Ekeler Logo" className="h-[clamp(24px,1.5rem+0.3vw,34px)] w-auto" />
           </Link>
 
@@ -276,7 +276,7 @@ const Navigation: React.FC<NavigationProps> = ({ showSpacer = true }) => {
           )}
         >
           <div className="flex h-[65px] shrink-0 items-center justify-between px-6">
-            <Link to="/home" onClick={close} className="flex items-center">
+            <Link to="/" onClick={close} className="flex items-center">
               <AnimatedImage src={logo} alt="Ekeler Logo" className="h-[28px] w-auto" />
             </Link>
             <button
@@ -291,7 +291,7 @@ const Navigation: React.FC<NavigationProps> = ({ showSpacer = true }) => {
 
           <ul className="flex overflow-y-auto flex-col flex-1 gap-0 justify-start items-center m-0 list-none">
             <li className="w-full border-b border-neutral-200">
-              <Link to="/home" onClick={close} className="block py-3 text-center text-[#1B1D20] text-[18px] font-normal">{t.home}</Link>
+              <Link to="/" onClick={close} className="block py-3 text-center text-[#1B1D20] text-[18px] font-normal">{t.home}</Link>
             </li>
             <li className="w-full border-b border-neutral-200">
               <Link to="/products" onClick={close} className="block py-3 text-center text-[#1B1D20] text-[18px] font-normal">{t.products}</Link>

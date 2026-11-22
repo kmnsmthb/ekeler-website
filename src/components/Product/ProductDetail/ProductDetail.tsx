@@ -5,7 +5,7 @@ import ProductSpecifications, { type ProductDetailData } from "./ProductSpecific
 import ProductDetailGrid from "./ProductDetailGrid";
 import { useLanguage } from "../../../context/LanguageContext";
 
-const BASE_URL = "https://api.ekeler.uz";
+const BASE_URL = import.meta.env.VITE_BACKEND_URL ?? "https://api.ekeler.uz";
 
 function getSuffix(lang: string) {
   return lang === 'eng' ? 'en' : lang;
@@ -41,7 +41,7 @@ function pickDetail(product: ApiProductDetail | null, lang: string) {
   };
 }
 
-function normalizeCustomFields(raw: unknown): any {
+function normalizeCustomFields(raw: unknown): Record<string, unknown> | unknown[] | null {
   if (!raw) return null;
   if (typeof raw === 'string') {
     try {

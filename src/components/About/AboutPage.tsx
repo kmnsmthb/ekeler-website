@@ -1,4 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
+import { useStickyColumn } from '../../hooks/useStickyColumn';
 import { getImageUrl } from '../../sanity/client';
 import { useLanguage } from '../../context/LanguageContext';
 import AboutCompanyContentBlock from './AboutCompanyContentBlock';
@@ -160,76 +161,6 @@ function SanityImage({
   );
 }
 
-function useStickyColumn(topOffset: number, bottomGap: number) {
-  const containerRef = useRef<HTMLDivElement>(null); // ikki ustunni o'rab turgan qator
-  const columnRef = useRef<HTMLDivElement>(null); // o'ng ustun (joy va kenglikni belgilaydi)
-  const [style, setStyle] = useState<React.CSSProperties>({});
-
-  useEffect(() => {
-    let ticking = false;
-
-    const update = () => {
-      ticking = false;
-      const container = containerRef.current;
-      const column = columnRef.current;
-      if (!container || !column) return;
-
-      if (window.innerWidth < 1024) {
-        setStyle((prev) => (Object.keys(prev).length ? {} : prev));
-        return;
-      }
-
-      const containerRect = container.getBoundingClientRect();
-      const columnRect = column.getBoundingClientRect();
-      const stickyHeightPx = Math.max(200, window.innerHeight - topOffset - bottomGap);
-
-      let next: React.CSSProperties;
-
-      if (containerRect.top > topOffset) {
-        // Hali sticky nuqtaga yetib kelmadi — oddiy holatda, lekin bir xil balandlikda
-        next = { height: stickyHeightPx };
-      } else if (containerRect.bottom < topOffset + stickyHeightPx) {
-        // Chap ustun tugadi — rasm pastda to'xtaydi, keyingi bo'limni bosib o'tmaydi
-        next = {
-          position: 'absolute',
-          bottom: 0,
-          top: 'auto',
-          left: 0,
-          width: '100%',
-          height: stickyHeightPx,
-        };
-      } else {
-        // O'rtada — ekranga "yopishib" turadi
-        next = {
-          position: 'fixed',
-          top: topOffset,
-          left: columnRect.left,
-          width: columnRect.width,
-          height: stickyHeightPx,
-        };
-      }
-
-      setStyle((prev) => (JSON.stringify(prev) === JSON.stringify(next) ? prev : next));
-    };
-
-    const onScroll = () => {
-      if (!ticking) {
-        ticking = true;
-        window.requestAnimationFrame(update);
-      }
-    };
-
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-    };
-  }, [topOffset, bottomGap]);
-
-  return { containerRef, columnRef, style };
-}
 
 function AboutPage({
   imageData = DEFAULT_IMAGE_DATA,

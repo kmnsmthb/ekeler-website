@@ -1,9 +1,10 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useMemo, useState } from "react";
 import contactMainImage from "../../assets/contact_main_img.webp";
 import contactMiniImage from "../../assets/contact_mini_img.webp";
 import { useLanguage } from "../../context/LanguageContext";
 import type { Language } from "../../context/LanguageContext";
-import ZohoLeadForm from "./ZohoLeadForm";
+import { useStickyColumn } from "../../hooks/useStickyColumn";
+import ContactForm from "./ContactForm";
 
 
 
@@ -31,78 +32,6 @@ const CONTENT: Record<Language, { eyebrow: string; title: string; miniAlt: strin
   },
 };
 
-/**
- * useStickyColumn — AboutPage.tsx bilan bir xil, CSS `position: sticky`ga
- * bog'liq bo'lmagan, scroll holatini o'zi kuzatib `position: fixed` beruvchi
- * yechim. Sabab va ishlash tafsilotlari uchun AboutPage.tsx'dagi izohga qarang.
- */
-function useStickyColumn(topOffset: number, bottomGap: number) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const columnRef = useRef<HTMLDivElement>(null);
-  const [style, setStyle] = useState<React.CSSProperties>({});
-
-  useEffect(() => {
-    let ticking = false;
-
-    const update = () => {
-      ticking = false;
-      const container = containerRef.current;
-      const column = columnRef.current;
-      if (!container || !column) return;
-
-      if (window.innerWidth < 1024) {
-        setStyle((prev) => (Object.keys(prev).length ? {} : prev));
-        return;
-      }
-
-      const containerRect = container.getBoundingClientRect();
-      const columnRect = column.getBoundingClientRect();
-      const stickyHeightPx = Math.max(200, window.innerHeight - topOffset - bottomGap);
-
-      let next: React.CSSProperties;
-
-      if (containerRect.top > topOffset) {
-        next = { height: stickyHeightPx };
-      } else if (containerRect.bottom < topOffset + stickyHeightPx) {
-        next = {
-          position: "absolute",
-          bottom: 0,
-          top: "auto",
-          left: 0,
-          width: "100%",
-          height: stickyHeightPx,
-        };
-      } else {
-        next = {
-          position: "fixed",
-          top: topOffset,
-          left: columnRect.left,
-          width: columnRect.width,
-          height: stickyHeightPx,
-        };
-      }
-
-      setStyle((prev) => (JSON.stringify(prev) === JSON.stringify(next) ? prev : next));
-    };
-
-    const onScroll = () => {
-      if (!ticking) {
-        ticking = true;
-        window.requestAnimationFrame(update);
-      }
-    };
-
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, [topOffset, bottomGap]);
-
-  return { containerRef, columnRef, style };
-}
 
 export const ContactPage: React.FC = () => {
   const { language } = useLanguage();
@@ -143,7 +72,7 @@ export const ContactPage: React.FC = () => {
               </h2>
             </div>
 
-            <ZohoLeadForm />
+            <ContactForm />
           </div>
 
           {/* CHAP — asosiy rasm (mobilda keyin), JS-based sticky */}
