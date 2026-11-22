@@ -1,25 +1,37 @@
+import type { VercelRequest, VercelResponse } from '@vercel/node';
+
 const ALLOWED_ORIGINS = [
   'https://ekeler-website.vercel.app',
   'https://ekeler.uz',
   'https://www.ekeler.uz',
 ];
 
+const MAX_LEN = 500;
+const clip = (s: unknown) => String(s ?? '').slice(0, MAX_LEN);
+
 const escapeMd = (text: string) =>
   text.replace(/([_\*\[\]\(\)~`>#+\-=|\{\}\.!])/g, '\\$1');
 
 const cleanPhone = (phone: string) => phone.replace(/[^0-9+]/g, '');
 
-export default async function handler(req: any, res: any) {
-  const origin = req.headers['origin'] || '';
-  const allowedOrigin = ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0];
+export default async function handler(req: VercelRequest, res: VercelResponse) {
+  const origin = (req.headers['origin'] as string) || '';
+  const isAllowed = ALLOWED_ORIGINS.includes(origin);
 
-  res.setHeader('Access-Control-Allow-Origin', allowedOrigin);
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
-  res.setHeader('Vary', 'Origin');
+  if (isAllowed) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    res.setHeader('Vary', 'Origin');
+  }
 
   if (req.method === 'OPTIONS') {
-    res.status(200).end();
+    res.status(isAllowed ? 200 : 403).end();
+    return;
+  }
+
+  if (!isAllowed) {
+    res.status(403).json({ ok: false, error: 'Forbidden' });
     return;
   }
 
@@ -42,11 +54,11 @@ export default async function handler(req: any, res: any) {
   const message = [
     '🎉 *Yangi murojaat*',
     '',
-    `👤 *Ism:* ${escapeMd(String(firstName || '-'))}`,
-    `👥 *Familiya:* ${escapeMd(String(lastName || '-'))}`,
-    `🏢 *Kompaniya:* ${escapeMd(String(company || '-'))}`,
-    `📞 *Telefon:* ${phone ? `[${escapeMd(String(phone))}](tel:${cleanPhone(String(phone))})` : '-'}`,
-    `📝 *Tavsif:* ${escapeMd(String(description || '-'))}`,
+    `👤 *Ism:* ${escapeMd(clip(firstName) || '-')}`,
+    `👥 *Familiya:* ${escapeMd(clip(lastName) || '-')}`,
+    `🏢 *Kompaniya:* ${escapeMd(clip(company) || '-')}`,
+    `📞 *Telefon:* ${phone ? `[${escapeMd(clip(phone))}](tel:${cleanPhone(clip(phone))})` : '-'}`,
+    `📝 *Tavsif:* ${escapeMd(clip(description) || '-')}`,
   ].join('\n');
 
   console.log('[Telegram] sending to chat', chatId, 'lang:', language);

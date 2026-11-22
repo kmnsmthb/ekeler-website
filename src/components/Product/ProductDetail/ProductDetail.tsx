@@ -68,7 +68,7 @@ function parseCustomFields(raw: unknown, lang: string): Record<string, string>[]
 
   if (typeof parsed === 'object' && parsed !== null) {
     const suffix = getSuffix(lang);
-    const localized = (parsed as Record<string, any>)[suffix];
+    const localized = (parsed as Record<string, unknown>)[suffix];
 
     if (localized && typeof localized === 'object' && !Array.isArray(localized)) {
       return Object.entries(localized).map(([key, value]) => ({

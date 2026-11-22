@@ -89,8 +89,13 @@ const DEFAULT_FEATURE_DATA: AboutCompanyFeatureData = {
   },
 };
 
+interface SanityImageRef {
+  _type?: string;
+  asset?: { _ref?: string; _id?: string; url?: string };
+}
+
 interface AboutCompanyImageData {
-  image?: unknown;
+  image?: SanityImageRef | string;
 }
 
 function SanityImage({

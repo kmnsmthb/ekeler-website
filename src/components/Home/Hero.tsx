@@ -2,15 +2,16 @@ import React, { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Phone, Mail, ArrowUpRight } from 'lucide-react'
 import { useLanguage } from '../../context/LanguageContext'
+import type { LocalizedString } from '../../context/LanguageContext'
 import { translations } from '../../locales/translations'
 
 interface HeroProps {
-  title?: any
-  buttonText?: any
+  title?: LocalizedString
+  buttonText?: LocalizedString
   phone?: string
   email?: string
-  logoText?: any
-  backgroundImage?: any
+  logoText?: string
+  backgroundImage?: string
 }
 
 const Hero: React.FC<HeroProps> = ({
