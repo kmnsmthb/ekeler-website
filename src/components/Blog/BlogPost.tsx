@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import SEO from "../SEO/SEO";
 import { useLanguage } from "../../context/LanguageContext";
-import { BASE_URL, formatDate, localizePost, readingMinutes, type ApiPost } from "./blogApi";
+import { BASE_URL, formatDate, imageUrl, localizePost, readingMinutes, type ApiPost } from "./blogApi";
 
 const L = {
   back: { uz: "Barcha maqolalar", ru: "Все статьи", eng: "All articles" },
@@ -16,8 +16,9 @@ const L = {
 
 /**
  * Renders the article text written in the admin panel. Supports a small, safe subset of Markdown:
- * blank line = new paragraph, "## " / "### " headings, "- " bullet lists, "> " quotes and **bold**.
- * No HTML is ever injected.
+ * blank line = new paragraph, "## " / "### " headings, "- " bullet lists, "1. " numbered lists,
+ * "> " quotes, **bold** and images on their own line: ![caption](/media/...).
+ * No HTML is ever injected, and images may only come from the backend or an https address.
  */
 function renderBody(text: string): React.ReactNode[] {
   const blocks = text.replace(/\r\n/g, "\n").split(/\n{2,}/).map((b) => b.trim()).filter(Boolean);
@@ -25,6 +26,26 @@ function renderBody(text: string): React.ReactNode[] {
     if (block.startsWith("### ")) return <h3 key={i} className="mt-8 text-[20px] font-medium leading-snug text-[#1B1D20]">{inline(block.slice(4))}</h3>;
     if (block.startsWith("## ")) return <h2 key={i} className="mt-10 text-[clamp(22px,1.1rem+0.5vw,28px)] font-medium leading-tight tracking-[-0.01em] text-[#1B1D20]">{inline(block.slice(3))}</h2>;
     const lines = block.split("\n");
+    const img = block.match(IMAGE_RE);
+    if (img) {
+      const src = safeImageSrc(img[2]);
+      if (src) {
+        const caption = img[1].trim();
+        return (
+          <figure key={i} className="my-4 flex flex-col gap-3 md:-mx-16">
+            <img src={src} alt={caption} loading="lazy" className="max-h-[560px] w-full rounded-[8px] bg-[#FFF7F0] object-cover" />
+            {caption && <figcaption className="text-center text-[14px] leading-snug text-neutral-500">{caption}</figcaption>}
+          </figure>
+        );
+      }
+    }
+    if (lines.every((l) => /^\d+[.)] /.test(l))) {
+      return (
+        <ol key={i} className="flex list-decimal flex-col gap-3 pl-6 marker:font-medium marker:text-[#E88029]">
+          {lines.map((l, j) => <li key={j} className="pl-1">{inline(l.replace(/^\d+[.)] /, ""))}</li>)}
+        </ol>
+      );
+    }
     if (lines.every((l) => /^[-*] /.test(l))) {
       return (
         <ul key={i} className="flex list-disc flex-col gap-2 pl-6 marker:text-[#E88029]">
@@ -45,6 +66,13 @@ function renderBody(text: string): React.ReactNode[] {
       </p>
     );
   });
+}
+
+const IMAGE_RE = /^!\[([^\]]*)\]\(([^)\s]+)\)$/;
+
+function safeImageSrc(path: string): string {
+  if (path.startsWith("/media/") || path.startsWith("https://")) return imageUrl(path);
+  return "";
 }
 
 function inline(text: string): React.ReactNode[] {
