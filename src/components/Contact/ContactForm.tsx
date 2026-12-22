@@ -1,6 +1,10 @@
 import React, { useState } from 'react';
 import { useLanguage } from '../../context/LanguageContext';
 
+// Where the contact form is sent. Defaults to the Vercel function; set VITE_CONTACT_URL
+// (e.g. https://api.ekeler.uz/api/telegram) when the site runs on Cloudflare.
+const CONTACT_URL = import.meta.env.VITE_CONTACT_URL ?? '/api/telegram';
+
 const LABELS = {
   ru: {
     firstName: 'Имя',
@@ -83,7 +87,7 @@ export const ContactForm: React.FC = () => {
 
     setStatus('sending');
     try {
-      const res = await fetch('/api/telegram', {
+      const res = await fetch(CONTACT_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...form, language }),

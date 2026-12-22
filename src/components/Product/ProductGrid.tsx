@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import FadeImage from "../ui/FadeImage";
 import { useLanguage } from "../../context/LanguageContext";
 
-const BASE_URL = "https://api.ekeler.uz";
+const BASE_URL = import.meta.env.VITE_BACKEND_URL ?? "https://api.ekeler.uz";
 const PAGE_SIZE = 9;
 
 function getSuffix(lang: string) {
