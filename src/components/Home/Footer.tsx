@@ -34,11 +34,12 @@ interface FooterProps {
 }
 
 const DEFAULT_NAV_LINKS: FooterLink[] = [
-  { label: { ru: "Р“Р»Р°РІРЅР°СЏ", uz: "Bosh sahifa", eng: "Home" }, href: "/" },
-  { label: { ru: "РџСЂРѕРґСѓРєС‚С‹", uz: "Mahsulotlar", eng: "Products" }, href: "/products" },
-  { label: { ru: "РћС‚СЂР°СЃР»Рё", uz: "Tarmoqlar", eng: "Industries" }, href: "/industries" },
-  { label: { ru: "РљРѕРЅС‚Р°РєС‚С‹", uz: "Kontaktlar", eng: "Contact" }, href: "/contact-us" },
-  { label: { ru: "Рћ РЅР°СЃ", uz: "Biz haqimizda", eng: "About" }, href: "/about" },
+  { label: { ru: "Главная", uz: "Bosh sahifa", eng: "Home" }, href: "/" },
+  { label: { ru: "Продукты", uz: "Mahsulotlar", eng: "Products" }, href: "/products" },
+  { label: { ru: "Отрасли", uz: "Tarmoqlar", eng: "Industries" }, href: "/industries" },
+  { label: { ru: "Контакты", uz: "Kontaktlar", eng: "Contact" }, href: "/contact-us" },
+  { label: { ru: "Блог", uz: "Blog", eng: "Blog" }, href: "/blog" },
+  { label: { ru: "О нас", uz: "Biz haqimizda", eng: "About" }, href: "/about" },
 ];
 
 const DEFAULT_SOCIAL_LINKS: FooterLink[] = [
@@ -91,18 +92,18 @@ const AnimatedTextLink: FC<AnimatedTextLinkProps> = ({
 
 const Footer: React.FC<FooterProps> = ({
   backgroundImageAlt = "",
-  heading = { ru: "Р“РѕС„СЂРѕРєР°СЂС‚РѕРЅ, РїСЂРѕРёР·РІРµРґРµРЅРЅС‹Р№ РІ РЈР·Р±РµРєРёСЃС‚Р°РЅРµ", uz: "O'zbekistonda ishlab chiqarilgan sota karton", eng: "Corrugated cardboard made in Uzbekistan" },
-  ctaText = { ru: "РџРѕРґСЂРѕР±РЅРµРµ", uz: "Batafsil", eng: "More details" },
+  heading = { ru: "Гофрокартон, произведенный в Узбекистане", uz: "O'zbekistonda ishlab chiqarilgan sota karton", eng: "Corrugated cardboard made in Uzbekistan" },
+  ctaText = { ru: "Подробнее", uz: "Batafsil", eng: "More details" },
   ctaLink = "/products",
-  navLabel = { ru: "РЎС‚СЂР°РЅРёС†С‹", uz: "Sahifalar", eng: "Pages" },
+  navLabel = { ru: "Страницы", uz: "Sahifalar", eng: "Pages" },
   navLinks = DEFAULT_NAV_LINKS,
-  socialLabel = { ru: "РЎРѕС†РёР°Р»СЊРЅС‹Рµ СЃРµС‚Рё:", uz: "Ijtimoiy tarmoqlar:", eng: "Social networks:" },
+  socialLabel = { ru: "Социальные сети:", uz: "Ijtimoiy tarmoqlar:", eng: "Social networks:" },
   socialLinks = DEFAULT_SOCIAL_LINKS,
-  contactLabel = { ru: "РЎРІСЏР¶РёС‚РµСЃСЊ СЃ РЅР°РјРё", uz: "Aloqaga chiqish", eng: "Contact us" },
+  contactLabel = { ru: "Свяжитесь с нами", uz: "Aloqaga chiqish", eng: "Contact us" },
   phone = "+998 90 808-87-89",
   email = "info@ekeler.uz",
   address = { ru: "Amir Temur 53, Toshkent", uz: "Amir Temur 53, Toshkent", eng: "Amir Temur 53, Toshkent" },
-  copyrightText = { ru: "В© 2026 Ekeler. Р’СЃРµ РїСЂР°РІР° Р·Р°С‰РёС‰РµРЅС‹.", uz: "В© 2026 Ekeler. Barcha huquqlar himoyalangan.", eng: "В© 2026 Ekeler. All rights reserved." },
+  copyrightText = { ru: "© 2026 Ekeler. Все права защищены.", uz: "© 2026 Ekeler. Barcha huquqlar himoyalangan.", eng: "© 2026 Ekeler. All rights reserved." },
   privacyPolicyLink = "/privacy-policy",
   termsOfUseLink = "/terms-of-use",
 }) => {
@@ -115,8 +116,8 @@ const Footer: React.FC<FooterProps> = ({
   const contactLabelText = useMemo(() => (contactLabel ? t(contactLabel) : null), [t, contactLabel]);
   const addressText = useMemo(() => (address ? t(address) : null), [t, address]);
   const copyrightTextValue = useMemo(() => (copyrightText ? t(copyrightText) : null), [t, copyrightText]);
-  const privacyText = useMemo(() => t({ ru: 'РџРѕР»РёС‚РёРєР° РєРѕРЅС„РёРґРµРЅС†РёР°Р»СЊРЅРѕСЃС‚Рё', uz: 'Maxfiylik siyosati', eng: 'Privacy policy' }), [t]);
-  const termsText = useMemo(() => t({ ru: 'РЈСЃР»РѕРІРёСЏ РёСЃРїРѕР»СЊР·РѕРІР°РЅРёСЏ', uz: 'Foydalanish shartlari', eng: 'Terms of use' }), [t]);
+  const privacyText = useMemo(() => t({ ru: 'Политика конфиденциальности', uz: 'Maxfiylik siyosati', eng: 'Privacy policy' }), [t]);
+  const termsText = useMemo(() => t({ ru: 'Условия использования', uz: 'Foydalanish shartlari', eng: 'Terms of use' }), [t]);
 
   return (
     <footer className="relative w-full">

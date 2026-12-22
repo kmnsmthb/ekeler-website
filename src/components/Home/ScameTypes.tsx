@@ -30,7 +30,7 @@ const InpusSection: React.FC<InpusSectionProps> = ({
   buttonLink = '/about',
 }) => {
   const { t } = useLanguage();
-  const fallbackBadge = { ru: 'Рћ РќРђРЎ', uz: 'BIZ HAQIMIZDA', eng: 'ABOUT US' };
+  const fallbackBadge = { ru: 'О НАС', uz: 'BIZ HAQIMIZDA', eng: 'ABOUT US' };
   const badgeTextValue = useMemo(() => (badgeText ? t(badgeText) : t(fallbackBadge)), [t, badgeText]);
   const descriptionPart1Text = useMemo(() => (descriptionPart1 ? t(descriptionPart1) : null), [t, descriptionPart1]);
   const descriptionText = useMemo(() => (description ? t(description) : null), [t, description]);
@@ -81,7 +81,7 @@ const InpusSection: React.FC<InpusSectionProps> = ({
     ref={sectionRef}
     className="relative mx-auto flex w-full max-w-[1540px] items-center justify-between overflow-hidden bg-white pt-[clamp(32px,2rem+1vw,60px)] md:pt-0 lg:min-h-[600px]"
   >
-      {/* Left image вЂ” faqat desktop/tablet */}
+      {/* Left image — faqat desktop/tablet */}
       <div
         className="absolute left-2 top-[-50px] hidden overflow-hidden rounded-[8px] shadow-sm sm:block sm:left-6 sm:top-[-60px] md:left-16 md:top-[-70px] h-[clamp(220px,10rem+2vw,250px)] w-[270px]"
       >
@@ -205,7 +205,7 @@ const InpusSection: React.FC<InpusSectionProps> = ({
         </div>
       </div>
 
-      {/* Right image вЂ” faqat desktop/tablet */}
+      {/* Right image — faqat desktop/tablet */}
       <div
         className="absolute right-2 bottom-[-50px] hidden overflow-hidden rounded-[8px] shadow-sm sm:block sm:right-6 sm:bottom-[-60px] md:right-16 md:bottom-[-70px] h-[clamp(230px,10rem+2vw,250px)] w-[270px]"
       >
