@@ -37,6 +37,9 @@ const ServiceHero = lazy(() => import("./components/Service/ServiceHero"));
 const ServiceCtaSection = lazy(() => import("./components/Service/ServiceCtaSection"));
 const PrivacyPolicyPage = lazy(() => import("./components/Legal/PrivacyPolicyPage"));
 const TermsOfUsePage = lazy(() => import("./components/Legal/TermsOfUsePage"));
+const BlogHero = lazy(() => import("./components/Blog/BlogHero"));
+const BlogList = lazy(() => import("./components/Blog/BlogList"));
+const BlogPost = lazy(() => import("./components/Blog/BlogPost"));
 
 function App() {
   return (
@@ -222,6 +225,44 @@ function App() {
                       <Navigation />
                       <ContactPage />
                       <ContactInfo/>
+                    </div>
+                    <FooterSecond />
+                  </>
+                </Suspense>
+              </ErrorBoundary>
+            }
+          />
+
+          {/* BLOG */}
+          <Route
+            path="/blog"
+            element={
+              <ErrorBoundary>
+                <Suspense fallback={<ProductsPageSkeleton />}>
+                  <>
+                    <div className="p-2 w-full min-h-screen">
+                      <div className="h-[65px] lg:hidden" aria-hidden="true" />
+                      <BlogHero />
+                      <Navigation showSpacer={false} />
+                      <BlogList />
+                    </div>
+                    <FooterSecond />
+                  </>
+                </Suspense>
+              </ErrorBoundary>
+            }
+          />
+
+          {/* BLOG POST */}
+          <Route
+            path="/blog/:slug"
+            element={
+              <ErrorBoundary>
+                <Suspense fallback={<Skeleton height="100vh" rounded="0" />}>
+                  <>
+                    <div className="p-2 w-full min-h-screen">
+                      <Navigation />
+                      <BlogPost />
                     </div>
                     <FooterSecond />
                   </>

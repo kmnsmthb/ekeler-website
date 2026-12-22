@@ -223,6 +223,7 @@ const DEFAULT_NAV_LINKS: FooterLink[] = [
   { label: { ru: "Отрасли", uz: "Tarmoqlar", eng: "Industries" }, href: "/industries" },
   { label: { ru: "Продукты", uz: "Mahsulotlar", eng: "Products" }, href: "/products" },
   { label: { ru: "Контакты", uz: "Kontaktlar", eng: "Contact" }, href: "/contact-us" },
+  { label: { ru: "Блог", uz: "Blog", eng: "Blog" }, href: "/blog" },
 ];
 
 const DEFAULT_SOCIAL_LINKS: FooterLink[] = [

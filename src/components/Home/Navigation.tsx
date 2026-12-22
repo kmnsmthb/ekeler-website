@@ -17,6 +17,7 @@ const labels = {
     about: 'О нас',
     industries: 'Отрасли',
     contact: 'Контакты',
+    blog: 'Блог',
     service: 'Услуги',
   },
   uz: {
@@ -25,6 +26,7 @@ const labels = {
     about: 'Biz haqimizda',
     industries: 'Tarmoqlar',
     contact: 'Kontaktlar',
+    blog: 'Blog',
     service: 'Xizmatlar',
   },
   eng: {
@@ -33,6 +35,7 @@ const labels = {
     about: 'About us',
     industries: 'Industries',
     contact: 'Contacts',
+    blog: 'Blog',
     service: 'Services',
   },
 }
@@ -244,6 +247,9 @@ const Navigation: React.FC<NavigationProps> = ({ showSpacer = true }) => {
               <NavLink to="/industries"><NavLinkText label={t.industries} /></NavLink>
             </li>
             <li>
+              <NavLink to="/blog"><NavLinkText label={t.blog} /></NavLink>
+            </li>
+            <li>
               <NavLink to="/contact-us"><NavLinkText label={t.contact} /></NavLink>
             </li>
           </ul>
@@ -301,6 +307,9 @@ const Navigation: React.FC<NavigationProps> = ({ showSpacer = true }) => {
             </li>
             <li className="w-full border-b border-neutral-200">
               <Link to="/industries" onClick={close} className="block py-3 text-center text-[#1B1D20] text-[18px] font-normal">{t.industries}</Link>
+            </li>
+            <li className="w-full border-b border-neutral-200">
+              <Link to="/blog" onClick={close} className="block py-3 text-center text-[#1B1D20] text-[18px] font-normal">{t.blog}</Link>
             </li>
             <li className="w-full border-b border-neutral-200">
               <Link to="/contact-us" onClick={close} className="block py-3 text-center text-[#1B1D20] text-[18px] font-normal">{t.contact}</Link>
