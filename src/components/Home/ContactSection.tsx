@@ -145,7 +145,7 @@ const ContactSection: React.FC<ContactSectionProps> = ({
             <div className="mb-3 space-y-4 md:mb-6">
               <div className="flex flex-wrap items-center gap-6">
                 {phone && (
-                  <a href={`tel:${phone}`} style={revealStyle(sectionReveal.visible, 320)} className="group flex items-center gap-4 min-h-[44px] cursor-pointer">
+                  <a href={`tel:${String(phone).replace(/[^\d+]/g, '')}`} style={revealStyle(sectionReveal.visible, 320)} className="group flex items-center gap-4 min-h-[44px] cursor-pointer">
                     <div className="flex justify-center items-center w-10 h-10 shrink-0 rounded-full border border-[#ECECEC]">
                       <AnimatedImage src={Call} alt="" />
                     </div>

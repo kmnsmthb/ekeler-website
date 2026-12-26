@@ -5,6 +5,8 @@ import { useLanguage } from '../../context/LanguageContext'
 import type { LocalizedString } from '../../context/LanguageContext'
 import { translations } from '../../locales/translations'
 
+const HERO_QUOTE = { uz: "Narxni bilish", ru: "Узнать цену", eng: "Get a price" };
+
 interface HeroProps {
   title?: LocalizedString
   buttonText?: LocalizedString
@@ -102,9 +104,16 @@ const Hero: React.FC<HeroProps> = ({
           ))}
         </h1>
 
+        <div className="mt-[clamp(16px,1rem+1vw,32px)] flex flex-wrap items-center gap-x-8 gap-y-3">
+        <Link
+          to="/contact-us"
+          className="inline-flex min-h-[44px] items-center rounded-full bg-[#E88029] px-6 py-3 font-['Inter'] text-[clamp(14px,0.85rem+0.2vw,17px)] font-medium text-white transition-opacity hover:opacity-90"
+        >
+          {t(HERO_QUOTE)}
+        </Link>
         <Link
           to={buttonHref}
-          className="contact-item group relative mt-[clamp(16px,1rem+1vw,32px)] inline-flex h-auto min-h-[44px] w-fit max-w-[560px] cursor-pointer flex-col items-start pb-2"
+          className="contact-item group relative inline-flex h-auto min-h-[44px] w-fit max-w-[560px] cursor-pointer flex-col items-start pb-2"
         >
           <span className="flex min-h-[44px] items-center gap-[20px] font-['Inter'] text-[clamp(14px,0.85rem+0.2vw,17px)] text-[#FFFFFF]">
             <div className="contact-text-wrapper relative overflow-hidden h-[1.2em]">
@@ -121,12 +130,13 @@ const Hero: React.FC<HeroProps> = ({
           <span className="absolute bottom-0 left-0 h-[1px] w-full bg-[#ECECEC]/40 transition-colors duration-500 group-hover:bg-transparent" />
           <span className="absolute bottom-0 left-0 h-[1.5px] w-full origin-left scale-x-0 bg-white transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:scale-x-100 shadow-[0_0_12px_rgba(255,255,255,0.6)]" />
         </Link>
+        </div>
       </div>
 
       {/* Contact info */}
       <div className="absolute bottom-[16%] left-4 z-20 flex flex-col gap-[12px] sm:bottom-auto sm:left-auto sm:right-[4%] sm:top-[6%]">
         {phoneValue && (
-          <a href={`tel:${phoneValue}`} className="contact-item group relative flex items-center gap-[14px] pb-2 cursor-pointer">
+          <a href={`tel:${String(phoneValue).replace(/[^\d+]/g, '')}`} className="contact-item group relative flex items-center gap-[14px] pb-2 cursor-pointer">
             <div className="contact-icon flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-full border-[1.25px] border-white/40 bg-white/10 backdrop-blur-[12px] transition-all duration-500 ease-out sm:h-[44px] sm:w-[44px]">
               <Phone size={16} className="text-[#FFFFFF] transition-transform duration-300 group-hover:scale-110" strokeWidth={2} />
             </div>

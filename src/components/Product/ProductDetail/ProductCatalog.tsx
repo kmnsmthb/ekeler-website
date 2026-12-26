@@ -19,9 +19,9 @@ interface InpusSectionProps {
 }
 
 const LOREM_20 = {
-  ru: 'Каталог продукции Ekeler — современные решения из гофрокартона.',
+  ru: 'Каталог продукции Ekeler — современные решения из сотового картона.',
   uz: 'Ekeler mahsulotlari katalogi — zamonaviy sota karton yechimlari.',
-  eng: 'Ekeler product catalog — modern corrugated cardboard solutions.',
+  eng: 'Ekeler product catalog — modern honeycomb board solutions.',
 };
 
 const ProductCatalog: React.FC<InpusSectionProps> = ({

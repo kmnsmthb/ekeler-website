@@ -16,7 +16,7 @@ interface LocaleString {
 const title: LocaleString = { ru: 'Наша продукция', uz: 'Bizning mahsulotlar', eng: 'Our Products' };
 const descriptionPart1: LocaleString = { ru: 'Высококачественные материалы ', uz: 'Yuqori sifatli materiallar ', eng: 'High-quality materials ' };
 const buttonText: LocaleString = { ru: 'Наши услуги', uz: 'Bizning xizmatlar', eng: 'Our Services' };
-const buttonLink = "/contact";
+const buttonLink = "/contact-us";
 const leftImageUrl = aboutLeft;
 const rightImageUrl = aboutRight;
 

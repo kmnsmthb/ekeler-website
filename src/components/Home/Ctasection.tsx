@@ -237,7 +237,7 @@ const CtaSection: React.FC<CtaSectionProps> = ({
   headingPart1 = translations.home.ctaSection.headingPart1,
   headingHighlight = translations.home.ctaSection.headingHighlight,
   buttonText = translations.home.ctaSection.buttonText,
-  buttonLink = "/contact",
+  buttonLink = "/contact-us",
 }) => {
   const { t } = useLanguage();
   const badgeTextValue = useMemo(() => (badgeText ? t(badgeText) : null), [t, badgeText]);

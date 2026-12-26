@@ -1,5 +1,6 @@
 ﻿import React, { useEffect, useMemo, useState } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
+import SEO from "../../SEO/SEO";
 import FadeImage from "../../ui/FadeImage";
 import ProductSpecifications, { type ProductDetailData } from "./ProductSpecifications";
 import ProductDetailGrid from "./ProductDetailGrid";
@@ -90,6 +91,15 @@ function buildImageUrl(path: string): string {
   return path.startsWith("http") ? path : `${BASE_URL}${path}`;
 }
 
+
+const CTA = {
+  quote: { uz: "Narxni bilish", ru: "Узнать цену", eng: "Get a price" },
+  sample: { uz: "Namuna so'rash", ru: "Запросить образец", eng: "Request a sample" },
+  quoteTopic: { uz: "Narx so'rovi", ru: "Запрос цены", eng: "Price request" },
+  sampleTopic: { uz: "Namuna so'rovi", ru: "Запрос образца", eng: "Sample request" },
+  note: { uz: "Istalgan o'lchamda kesamiz · standart buyurtma 2–3 kunda, individual — 7 kunda", ru: "Режем под любой размер · стандартный заказ за 2–3 дня, индивидуальный — за 7 дней", eng: "Cut to any size · standard orders in 2–3 days, custom sizes in 7" },
+};
+
 const ProductDetail: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const { t, language } = useLanguage();
@@ -120,7 +130,8 @@ const ProductDetail: React.FC = () => {
 
   const p = useMemo(() => pickDetail(product, language), [product, language]);
   const customFields = useMemo(() => parseCustomFields(p?.custom_fields || "", language), [p, language]);
-  const heroFields = customFields;
+  // The hero shows the four key specs; the full table is in ProductSpecifications below.
+  const heroFields = customFields.slice(0, 4);
 
   const data: ProductDetailData = useMemo(() => {
     if (!p) return {} as ProductDetailData;
@@ -153,8 +164,17 @@ const ProductDetail: React.FC = () => {
     );
   }
 
+  const quoteLink = `/contact-us?topic=${encodeURIComponent(`${t(CTA.quoteTopic)}: ${p.title}`)}`;
+  const sampleLink = `/contact-us?topic=${encodeURIComponent(`${t(CTA.sampleTopic)}: ${p.title}`)}`;
+
   return (
     <>
+      <SEO
+        title={p.title}
+        description={p.short_description || p.title}
+        canonical={`/products/${p.id ?? ""}`}
+        ogImage={p.main_image ? buildImageUrl(p.main_image) : undefined}
+      />
       {/* HERO: main image + 4 custom_fields */}
       <section className="w-full bg-[#f5f5f4] rounded-2xl">
         <div className="mx-auto grid max-w-[1500px] grid-cols-1 items-center gap-8 px-4 py-12 sm:px-6 sm:py-16 md:grid-cols-2 md:gap-10 md:px-16 md:py-20">
@@ -171,9 +191,9 @@ const ProductDetail: React.FC = () => {
             )}
 
             {heroFields.length > 0 && (
-              <div className="grid grid-rows-4 grid-flow-col auto-cols-min gap-y-5 gap-x-12">
+              <div className="grid grid-cols-2 gap-x-6 gap-y-5 sm:gap-x-12">
                 {heroFields.map((field, i) => (
-                  <div key={i} className="flex min-w-[200px] flex-col">
+                  <div key={i} className="flex min-w-0 flex-col">
                     <span className="font-['Inter'] text-[14px] font-normal leading-[22px] tracking-[-0.02em] align-middle text-neutral-400">
                       {field.label || field.key || `${t(fieldLabel)} ${i + 1}`}
                     </span>
@@ -184,6 +204,22 @@ const ProductDetail: React.FC = () => {
                 ))}
               </div>
             )}
+
+            <div className="flex flex-wrap gap-3 pt-2">
+              <Link
+                to={quoteLink}
+                className="inline-flex items-center justify-center rounded-full bg-[#E88029] px-6 py-3 text-[15px] font-medium text-white transition-opacity hover:opacity-90"
+              >
+                {t(CTA.quote)}
+              </Link>
+              <Link
+                to={sampleLink}
+                className="inline-flex items-center justify-center rounded-full border border-[#1B1D20]/15 bg-white px-6 py-3 text-[15px] font-medium text-[#1B1D20] transition-colors hover:border-[#E88029] hover:text-[#E88029]"
+              >
+                {t(CTA.sample)}
+              </Link>
+            </div>
+            <p className="text-[14px] text-neutral-500">{t(CTA.note)}</p>
           </div>
 
           {/* RIGHT: main image */}

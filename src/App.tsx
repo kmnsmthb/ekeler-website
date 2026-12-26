@@ -14,6 +14,7 @@ import Statsection from "./components/Home/Statsection";
 import InpusSection from "./components/Home/ScameTypes";
 import Footer from "./components/Home/Footer";
 import ProductsSection from "./components/Home/ProductsSection";
+import ProductSpotlight from "./components/Home/ProductSpotlight";
 import homeHeroBg from "./assets/Home_hero_bg.webp";
 import Hero from "./components/Home/Hero";
 import HomeContactSection from "./components/Home/ContactSection";
@@ -22,6 +23,7 @@ import FeaturesSection from "./components/Home/FeaturesSection";
 import FooterSecond from "./components/FooterSecond";
 import ContactInfo from "./components/Contact/ContactInfo";
 import NotFoundPage from "./components/NotFound/NotFoundPage";
+import FloatingContact from "./components/ui/FloatingContact";
 
 const CtaSection = lazy(() => import("./components/Home/Ctasection"));
 const GalleryCard = lazy(() => import("./components/Home/IndustrialGalery"));
@@ -52,8 +54,8 @@ function App() {
             element={
               <>
                 <SEO
-                  title="Ekeler — Gofrokarton va qadoqlash yechimlari"
-                  description="Ekeler — O'zbekistonda ishlab chiqarilgan sifatli gofrokarton va qadoqlash mahsulotlari. Tez yetkazib berish, individual o'lchamlar, 100 000 dona/oy."
+                  title="Ekeler — Sota karton va qadoqlash yechimlari"
+                  description="Ekeler — O'zbekistonda ishlab chiqarilgan sota karton: yengil, mustahkam va qayta ishlanadigan qadoqlash materiali. Istalgan o'lchamda, standart buyurtma 2–3 kunda."
                   canonical="/"
                 />
                 <Helmet>
@@ -61,7 +63,7 @@ function App() {
                     "@context": "https://schema.org",
                     "@type": "LocalBusiness",
                     "name": "Ekeler",
-                    "description": "O'zbekistonda ishlab chiqarilgan gofrokarton va qadoqlash mahsulotlari",
+                    "description": "O'zbekistonda ishlab chiqarilgan sota karton va qadoqlash mahsulotlari",
                     "url": "https://ekeler.uz",
                     "telephone": "+998908088789",
                     "email": "info@ekeler.uz",
@@ -94,6 +96,7 @@ function App() {
                     <FeaturesSection />
 
                     <ProductsSection />
+                    <ProductSpotlight />
                     <Suspense fallback={null}><CtaSection /></Suspense>
 
                     <Suspense fallback={null}><GalleryCard /></Suspense>
@@ -141,7 +144,7 @@ function App() {
                   <>
                     <SEO
                       title="Mahsulotlar — Ekeler"
-                      description="Ekeler gofrokarton mahsulotlari katalogi. Standart va individual o'lchamdagi qadoqlash yechimlari. 2–3 kun ichida yetkazib berish."
+                      description="Ekeler sota karton mahsulotlari katalogi. Standart va individual o'lchamdagi qadoqlash yechimlari. 2–3 kun ichida yetkazib berish."
                       canonical="/products"
                     />
                     <div className="p-2 w-full min-h-screen">
@@ -190,7 +193,7 @@ function App() {
                   <>
                     <SEO
                       title="Tarmoqlar — Ekeler"
-                      description="Ekeler gofrokarton yechimlari qo'llaniladigan tarmoqlar: logistika, mebel ishlab chiqarish, oziq-ovqat sanoati va boshqalar."
+                      description="Ekeler sota karton yechimlari qo'llaniladigan tarmoqlar: logistika, mebel ishlab chiqarish, oziq-ovqat sanoati va boshqalar."
                       canonical="/industries"
                     />
                     <div className="px-2 pt-2 w-full">
@@ -311,6 +314,7 @@ function App() {
             }
           />
         </Routes>
+        <FloatingContact />
       </div>
     </>
   );

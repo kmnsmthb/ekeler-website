@@ -42,11 +42,9 @@ const DEFAULT_NAV_LINKS: FooterLink[] = [
   { label: { ru: "О нас", uz: "Biz haqimizda", eng: "About" }, href: "/about" },
 ];
 
-const DEFAULT_SOCIAL_LINKS: FooterLink[] = [
-  { label: { ru: "Instagram", uz: "Instagram", eng: "Instagram" }, href: "https://instagram.com", external: true },
-  { label: { ru: "Facebook", uz: "Facebook", eng: "Facebook" }, href: "https://facebook.com", external: true },
-  { label: { ru: "Twitter", uz: "Twitter", eng: "Twitter" }, href: "https://twitter.com", external: true },
-];
+// Ekeler's real profiles only. The column is hidden while this list is empty.
+// Example: { label: { ru: "Instagram", uz: "Instagram", eng: "Instagram" }, href: "https://instagram.com/ekeler.uz", external: true },
+const DEFAULT_SOCIAL_LINKS: FooterLink[] = [];
 
 interface AnimatedTextLinkProps {
   href: string;
@@ -92,7 +90,7 @@ const AnimatedTextLink: FC<AnimatedTextLinkProps> = ({
 
 const Footer: React.FC<FooterProps> = ({
   backgroundImageAlt = "",
-  heading = { ru: "Гофрокартон, произведенный в Узбекистане", uz: "O'zbekistonda ishlab chiqarilgan sota karton", eng: "Corrugated cardboard made in Uzbekistan" },
+  heading = { ru: "Сотовый картон, произведенный в Узбекистане", uz: "O'zbekistonda ishlab chiqarilgan sota karton", eng: "Honeycomb board made in Uzbekistan" },
   ctaText = { ru: "Подробнее", uz: "Batafsil", eng: "More details" },
   ctaLink = "/products",
   navLabel = { ru: "Страницы", uz: "Sahifalar", eng: "Pages" },
@@ -219,7 +217,7 @@ const Footer: React.FC<FooterProps> = ({
                           <Phone size={14} />
                         </span>
                         <AnimatedTextLink
-                          href={`tel:${phone.replace(/\s/g, "")}`}
+                          href={`tel:${phone.replace(/[^\d+]/g, "")}`}
                           label={phone}
                           textClassName="text-[14px] sm:text-[18px]"
                         />
@@ -244,7 +242,7 @@ const Footer: React.FC<FooterProps> = ({
                         </span>
                         <div className="max-w-[220px]">
                           <AnimatedTextLink
-                            href="#"
+                            href={`https://maps.google.com/?q=${encodeURIComponent(addressText || "")}`}
                             label={addressText}
                             textClassName="text-[clamp(14px,0.85rem+0.1vw,16px)]"
                           />

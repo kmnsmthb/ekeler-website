@@ -3,8 +3,8 @@ export const translations = {
     hero: {
       title: {
         uz: "O'zbekistonda ishlab chiqarilgan sota karton - yengil, mustahkam va ekologik toza qadoqlash materiali",
-        ru: "Гофрокартон, произведённый в Узбекистане — лёгкий, прочный и экологически чистый упаковочный материал",
-        eng: "Corrugated cardboard made in Uzbekistan — lightweight, durable and eco-friendly packaging material",
+        ru: "Сотовый картон, произведённый в Узбекистане — лёгкий, прочный и экологически чистый упаковочный материал",
+        eng: "Honeycomb board made in Uzbekistan — lightweight, durable and eco-friendly packaging material",
       },
       buttonText: {
         uz: "Bizning Mahsulotlar",
@@ -21,7 +21,7 @@ export const translations = {
       description: {
         uz: "Sota karton — olti qirrali uyachalardan tashkil topgan, yengil va yuqori mustahkamlikka ega qadoqlash materiali. U yog'ochga va plastikka qaraganda arzonroq, yengilroq va to'liq qayta ishlanadigan muqobil hisoblanadi.",
         ru: "Сота-картон — упаковочный материал, состоящий из шестиугольных ячеек, лёгкий и обладающий высокой прочностью. По сравнению с деревом и пластиком он дешевле, легче и является полностью перерабатываемой альтернативой.",
-        eng: "Corrugated cardboard — packaging material made of hexagonal cells, lightweight and highly durable. Compared to wood and plastic, it is cheaper, lighter and a fully recyclable alternative.",
+        eng: "Honeycomb board — packaging material made of hexagonal cells, lightweight and highly durable. Compared to wood and plastic, it is cheaper, lighter and a fully recyclable alternative.",
       },
       descriptionHighlight: {
         uz: "U yog'ochga va plastikka qaraganda arzonroq, yengilroq va to'liq qayta ishlanadigan muqobil hisoblanadi.",
@@ -124,8 +124,8 @@ export const translations = {
       },
       description: {
         uz: "2020-yilda O'zbekiston bozorida sota kartonni mahalliy ishlab chiqaradigan birorta kompaniya yo'q edi — barcha material chet eldan olib kelinardi. Biz shu bo'shliqni to'ldirdik. Bugun mijozlarimiz importga bog'liq bo'lmasdan, bojxona kechikishlarisiz va qo'shimcha xarajatlarsiz sota karton va palletlar bilan ta'minlanadi.",
-        ru: "В 2020 году на рынке Узбекистана не было ни одной компании, производившей гофрокартон локально — все материалы завозились из-за рубежа. Мы заполнили этот пробел. Сегодня наши клиенты обеспечиваются гофрокартоном и паллетами без привязки к импорту, таможенных задержек и дополнительных расходов.",
-        eng: "In 2020, there was no company in Uzbekistan producing corrugated cardboard locally — all materials were imported. We filled that gap. Today, our clients are supplied with corrugated cardboard and pallets without import dependency, customs delays, or extra costs.",
+        ru: "В 2020 году на рынке Узбекистана не было ни одной компании, производившей сотовый картон локально — все материалы завозились из-за рубежа. Мы заполнили этот пробел. Сегодня наши клиенты обеспечиваются сотовым картоном и паллетами без привязки к импорту, таможенных задержек и дополнительных расходов.",
+        eng: "In 2020, there was no company in Uzbekistan producing honeycomb board locally — all materials were imported. We filled that gap. Today, our clients are supplied with honeycomb board and pallets without import dependency, customs delays, or extra costs.",
       },
       mapText: {
         uz: "Amir Temur 53, Toshkent",
@@ -141,8 +141,8 @@ export const translations = {
       },
       description: {
         uz: "Sota karton — yengil, mustahkam va tejamkor: yog'och va plastikka zamonaviy muqobil.",
-        ru: "Гофрокартон — лёгкий, прочный и экономичный: современная альтернатива дереву и пластику.",
-        eng: "Corrugated cardboard — lightweight, durable and cost-effective: a modern alternative to wood and plastic.",
+        ru: "Сотовый картон — лёгкий, прочный и экономичный: современная альтернатива дереву и пластику.",
+        eng: "Honeycomb board — lightweight, durable and cost-effective: a modern alternative to wood and plastic.",
       },
       descriptionHighlight: {
         uz: "yog'och va plastikka zamonaviy muqobil",
@@ -152,9 +152,9 @@ export const translations = {
     },
     ctaSection: {
       badgeText: {
-        uz: "bizning mahsulotlar",
-        ru: "Наша продукция",
-        eng: "our products",
+        uz: "tarmoqlar",
+        ru: "Отрасли",
+        eng: "industries",
       },
       headingPart1: {
         uz: "Qaysi tarmoqlarda ishlatiladi",
@@ -167,16 +167,16 @@ export const translations = {
         eng: "used",
       },
       buttonText: {
-        uz: "Aloqaga chiqish",
-        ru: "Связаться",
-        eng: "Get in touch",
+        uz: "Narxni bilish",
+        ru: "Узнать цену",
+        eng: "Get a price",
       },
     },
     inpusSection: {
       badgeText: {
         uz: "sota karton",
-        ru: "гофрокартон",
-        eng: "corrugated cardboard",
+        ru: "сотовый картон",
+        eng: "honeycomb board",
       },
       description: {
         uz: "Sinov namunasini bugun so'rang - loyihangiz uchun mos o'lcham va qalinlikni birga tanlaymiz.",
@@ -189,9 +189,9 @@ export const translations = {
         eng: "we’ll choose the right size and thickness together for your project",
       },
       buttonText: {
-        uz: "Aloqaga chiqish",
-        ru: "Связаться",
-        eng: "Get in touch",
+        uz: "Namuna so'rash",
+        ru: "Запросить образец",
+        eng: "Request a sample",
       },
     },
     industrialGallery: {

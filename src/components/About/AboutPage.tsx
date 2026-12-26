@@ -25,14 +25,14 @@ const DEFAULT_CONTENT_DATA: AboutCompanyContentData = {
   image: aboutContentImg,
   title: { ru: 'О компании', uz: 'Biz Haqimizda', eng: 'About Us' },
   description: {
-    ru: `Мы — первая компания, начавшая производство гофрокартона в Узбекистане.`,
+    ru: `Мы — первая компания, начавшая производство сотового картона в Узбекистане.`,
     uz: `Biz - O'zbekistonda sota kartonni birinchi ishlab chiqargan kompaniyamiz.`,
-    eng: `We are the first company to produce corrugated cardboard in Uzbekistan.`,
+    eng: `We are the first company to produce honeycomb board in Uzbekistan.`,
   },
   descriptionHighlight: {
-    ru: `первая компания, начавшая производство гофрокартона в Узбекистане`,
+    ru: `первая компания, начавшая производство сотового картона в Узбекистане`,
     uz: `birinchi ishlab chiqargan kompaniyamiz`,
-    eng: `the first company to produce corrugated cardboard in Uzbekistan`,
+    eng: `the first company to produce honeycomb board in Uzbekistan`,
   },
   phone: '+998 90 808-87-89',
   email: 'info@ekeler.uz',
@@ -43,14 +43,14 @@ const IMG_GAP = 30;
 const DEFAULT_BLOCK_DATA: AboutCompanyBlockData = {
   title1: { ru: 'О компании', uz: 'Biz Haqimizda', eng: 'About Us' },
   description1: {
-    ru: `Ekeler — первая локальная компания по производству гофрокартона, основанная в 2020 году на рынке Узбекистана. До нас этот материал поставлялся только импортом, и клиенты сталкивались с таможенными задержками и дополнительными расходами. Мы запустили производство в Узбекистане, чтобы закрыть эту пустоту.`,
+    ru: `Ekeler — первая локальная компания по производству сотового картона, основанная в 2020 году на рынке Узбекистана. До нас этот материал поставлялся только импортом, и клиенты сталкивались с таможенными задержками и дополнительными расходами. Мы запустили производство в Узбекистане, чтобы закрыть эту пустоту.`,
     uz: `Ekeler — 2020-yilda tashkil topgan, O'zbekiston bozorida sota kartonni birinchi ishlab chiqargan kompaniyamiz. Bizgacha bu material faqat import orqali kelib, mijozlar bojxona kechikishlari va qo'shimcha xarajatlarga duch kelishardi. Biz shu bo'shliqni to'ldirish uchun ishlab chiqarishni O'zbekistonda yo'lga qo'ydik.`,
-    eng: `Ekeler is the first local company producing corrugated cardboard, founded in 2020 in the Uzbekistan market. Before us, this material was supplied only by import, and customers faced customs delays and extra costs. We launched production in Uzbekistan to fill this gap.`,
+    eng: `Ekeler is the first local company producing honeycomb board, founded in 2020 in the Uzbekistan market. Before us, this material was supplied only by import, and customers faced customs delays and extra costs. We launched production in Uzbekistan to fill this gap.`,
   },
   description1Highlight: {
-    ru: `первая локальная компания по производству гофрокартона`,
+    ru: `первая локальная компания по производству сотового картона`,
     uz: `birinchi ishlab chiqargan kompaniyamiz`,
-    eng: `the first local company producing corrugated cardboard`,
+    eng: `the first local company producing honeycomb board`,
   },
   description1_bottom: {
     ru: `Сегодня продукция Ekeler используется логистическими компаниями, производителями мебели и предприятиями различных отраслей для упаковки, транспортировки и защиты. Каждый заказ адаптируется под требования клиента и готовится в короткие сроки.`,

@@ -167,7 +167,7 @@ function IndustrialGalleryGrid({ items = DEFAULT_GALLERY, className = "" }: Indu
           Mobile: 1 column (sm:hidden default)
           Tablet + Desktop: 2 columns
         */}
-        <div className="grid grid-cols-1 gap-2 mb-12 w-full md:grid-cols-2 md:mb-20">
+        <div className="grid grid-cols-1 gap-2 mb-12 w-full md:grid-cols-2 md:mb-20 md:[&>*:last-child:nth-child(odd)]:col-span-2">
           {items.map((item) => (
             <GalleryCard key={item.id} item={item} />
           ))}

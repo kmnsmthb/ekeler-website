@@ -137,7 +137,7 @@
 //                           <Phone size={14} />
 //                         </span>
 //                         <a
-//                           href={`tel:${phone.replace(/\s/g, "")}`}
+//                           href={`tel:${phone.replace(/[^\d+]/g, "")}`}
 //                           className="group font-inter font-normal text-[14px] leading-[24px] tracking-[-0.02em] sm:font-inter sm:text-[18px] sm:leading-[32px] align-middle inline-flex items-center gap-4 text-[#1B1D20] transition-colors duration-300 hover:text-[#E88029]"
 //                         >
 //                           {phone}
@@ -226,11 +226,9 @@ const DEFAULT_NAV_LINKS: FooterLink[] = [
   { label: { ru: "Блог", uz: "Blog", eng: "Blog" }, href: "/blog" },
 ];
 
-const DEFAULT_SOCIAL_LINKS: FooterLink[] = [
-  { label: { ru: "Instagram", uz: "Instagram", eng: "Instagram" }, href: "https://instagram.com", external: true },
-  { label: { ru: "Facebook", uz: "Facebook", eng: "Facebook" }, href: "https://facebook.com", external: true },
-  { label: { ru: "Twitter", uz: "Twitter", eng: "Twitter" }, href: "https://twitter.com", external: true },
-];
+// Ekeler's real profiles only. The column is hidden while this list is empty.
+// Example: { label: { ru: "Instagram", uz: "Instagram", eng: "Instagram" }, href: "https://instagram.com/ekeler.uz", external: true },
+const DEFAULT_SOCIAL_LINKS: FooterLink[] = [];
 
 const FooterSecond: React.FC = () => {
   const { t } = useLanguage();
@@ -247,7 +245,8 @@ const FooterSecond: React.FC = () => {
   const phone = "+998 90 808-87-89";
   const email = "info@ekeler.uz";
   const address = { ru: "А.Темур 53, Ташкент", uz: "Amir Temur 53, Toshkent", eng: "Amir Temur 53, Toshkent" };
-  const copyrightText = { ru: "© Все права защищены. 2025", uz: "© Barcha huquqlar himoyalangan. 2025", eng: "© All rights reserved. 2025" };
+  const year = new Date().getFullYear();
+  const copyrightText = { ru: `© ${year} Ekeler. Все права защищены.`, uz: `© ${year} Ekeler. Barcha huquqlar himoyalangan.`, eng: `© ${year} Ekeler. All rights reserved.` };
   const privacyPolicyLink = "/privacy-policy";
   const termsOfUseLink = "/terms-of-use";
 
@@ -369,7 +368,7 @@ const FooterSecond: React.FC = () => {
                           <Phone size={14} />
                         </span>
                         <a
-                          href={`tel:${phone.replace(/\s/g, "")}`}
+                          href={`tel:${phone.replace(/[^\d+]/g, "")}`}
                           className="group inline-flex items-center text-[#1B1D20] hover:text-[#E88029] transition-colors duration-300"
                         >
                           <div className="relative overflow-hidden h-[1.5em] leading-[1.5em]">

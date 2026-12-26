@@ -1,7 +1,8 @@
-import { Helmet } from 'react-helmet-async';
+// React 19 hoists <title>, <meta> and <link> rendered anywhere into <head>.
+// (react-helmet-async 2.x does not render meta tags under React 19.)
 
 const SITE_URL = 'https://ekeler.uz';
-const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.svg`;
+const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`;
 
 interface SEOProps {
   title: string;
@@ -24,7 +25,7 @@ export default function SEO({
   const canonicalUrl = canonical ? `${SITE_URL}${canonical}` : undefined;
 
   return (
-    <Helmet>
+    <>
       <title>{fullTitle}</title>
       <meta name="description" content={description} />
       {noindex && <meta name="robots" content="noindex,nofollow" />}
@@ -44,6 +45,6 @@ export default function SEO({
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={ogImage} />
-    </Helmet>
+    </>
   );
 }

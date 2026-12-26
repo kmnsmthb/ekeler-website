@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useLanguage } from '../../context/LanguageContext';
 
 // Where the contact form is sent. Defaults to the Vercel function; set VITE_CONTACT_URL
@@ -61,7 +62,8 @@ export const ContactForm: React.FC = () => {
   const { language } = useLanguage();
   const lbl = LABELS[language];
 
-  const [form, setForm] = useState<FormState>(EMPTY);
+  const [params] = useSearchParams();
+  const [form, setForm] = useState<FormState>(() => ({ ...EMPTY, description: (params.get('topic') || '').slice(0, 300) }));
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
   const [touched, setTouched] = useState<Partial<Record<keyof FormState, boolean>>>({});
 

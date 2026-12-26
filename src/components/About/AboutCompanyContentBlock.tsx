@@ -181,7 +181,7 @@
 //           >
 //             {data.phone && (
 //               <a
-//                 href={`tel:${data.phone.replace(/\s/g, '')}`}
+//                 href={`tel:${data.phone.replace(/[^\d+]/g, '')}`}
 //                 className="flex items-center gap-2 hover:text-[#E88029] shrink-0"
 //               >
 //                 <span className="inline-flex items-center justify-center rounded-full border border-[#ECECEC] p-[11px] lg:p-[14px]">
@@ -442,7 +442,7 @@ function AboutCompanyContentBlock({
           >
             {data.phone && (
               <a
-                href={`tel:${data.phone.replace(/\s/g, '')}`}
+                href={`tel:${data.phone.replace(/[^\d+]/g, '')}`}
                 className="flex items-center gap-2 group shrink-0"
               >
                 <span className="inline-flex items-center justify-center rounded-full border border-[#ECECEC] p-[11px] lg:p-[14px] text-neutral-400">
