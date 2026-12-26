@@ -220,7 +220,7 @@ return (
             <AboutCompanyFeature data={featureData} />
           </div>
 
-          {/* O'NG — ekran yarmi, JS-based sticky rasm, faqat desktop (lg+) */}
+          {/* O'NG — ekran yarmi, sticky rasm (CSS), faqat desktop (lg+) */}
           {showMainImage && (
             <div ref={columnRef} className="hidden relative w-1/2 lg:block shrink-0">
               <div

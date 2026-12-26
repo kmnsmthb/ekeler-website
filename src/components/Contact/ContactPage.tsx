@@ -75,7 +75,7 @@ export const ContactPage: React.FC = () => {
             <ContactForm />
           </div>
 
-          {/* CHAP — asosiy rasm (mobilda keyin), JS-based sticky */}
+          {/* CHAP — asosiy rasm (mobilda keyin), sticky (CSS) */}
           <div ref={columnRef} className="relative w-full shrink-0 lg:w-1/2">
             <div
               className="overflow-hidden w-full rounded-lg h-[50vh] max-h-[420px] lg:h-auto lg:max-h-none"

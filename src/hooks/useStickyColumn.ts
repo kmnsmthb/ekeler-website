@@ -1,76 +1,41 @@
 import { useEffect, useRef, useState } from 'react';
 import type React from 'react';
 
-function shallowEqualStyles(a: React.CSSProperties, b: React.CSSProperties): boolean {
-  const keysA = Object.keys(a) as (keyof React.CSSProperties)[];
-  const keysB = Object.keys(b) as (keyof React.CSSProperties)[];
-  if (keysA.length !== keysB.length) return false;
-  return keysA.every((k) => a[k] === b[k]);
-}
+const DESKTOP = '(min-width: 1024px)';
 
+/**
+ * Keeps a column's image in view while the other column scrolls past (desktop only).
+ * Uses the browser's own position: sticky, so nothing runs while scrolling; the height
+ * is only worked out again when the window is resized.
+ */
 export function useStickyColumn(topOffset: number, bottomGap: number) {
   const containerRef = useRef<HTMLDivElement>(null);
   const columnRef = useRef<HTMLDivElement>(null);
-  const [style, setStyle] = useState<React.CSSProperties>({});
+
+  const compute = (): React.CSSProperties => {
+    if (typeof window === 'undefined' || !window.matchMedia(DESKTOP).matches) return {};
+    return {
+      position: 'sticky',
+      top: topOffset,
+      height: Math.max(200, window.innerHeight - topOffset - bottomGap),
+    };
+  };
+
+  const [style, setStyle] = useState<React.CSSProperties>(compute);
 
   useEffect(() => {
-    let ticking = false;
-
-    const update = () => {
-      ticking = false;
-      const container = containerRef.current;
-      const column = columnRef.current;
-      if (!container || !column) return;
-
-      if (window.innerWidth < 1024) {
-        setStyle((prev) => (Object.keys(prev).length ? {} : prev));
-        return;
-      }
-
-      const containerRect = container.getBoundingClientRect();
-      const columnRect = column.getBoundingClientRect();
-      const stickyHeightPx = Math.max(200, window.innerHeight - topOffset - bottomGap);
-
-      let next: React.CSSProperties;
-
-      if (containerRect.top > topOffset) {
-        next = { height: stickyHeightPx };
-      } else if (containerRect.bottom < topOffset + stickyHeightPx) {
-        next = {
-          position: 'absolute',
-          bottom: 0,
-          top: 'auto',
-          left: 0,
-          width: '100%',
-          height: stickyHeightPx,
-        };
-      } else {
-        next = {
-          position: 'fixed',
-          top: topOffset,
-          left: columnRect.left,
-          width: columnRect.width,
-          height: stickyHeightPx,
-        };
-      }
-
-      setStyle((prev) => (shallowEqualStyles(prev, next) ? prev : next));
+    let frame = 0;
+    const onResize = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => setStyle(compute()));
     };
-
-    const onScroll = () => {
-      if (!ticking) {
-        ticking = true;
-        window.requestAnimationFrame(update);
-      }
-    };
-
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
+    onResize();
+    window.addEventListener('resize', onResize);
     return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
+      cancelAnimationFrame(frame);
+      window.removeEventListener('resize', onResize);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [topOffset, bottomGap]);
 
   return { containerRef, columnRef, style };
