@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState } from 'react';
+import { guessCountry, isBot, languageForCountry, visitorCountry } from '../utils/geo';
 
 export type Language = 'ru' | 'uz' | 'eng';
 export type LocalizedString = string | Partial<Record<Language, string>>;
@@ -11,16 +12,28 @@ interface LanguageContextType {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
+function savedLanguage(): Language | null {
+  try {
+    const saved = localStorage.getItem('app_language');
+    if (saved === 'ru' || saved === 'uz' || saved === 'eng') return saved;
+  } catch {
+    // localStorage unavailable (private browsing, security policy)
+  }
+  return null;
+}
+
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [language, setLanguageState] = useState<Language>(() => {
-    try {
-      const saved = localStorage.getItem('app_language');
-      if (saved === 'ru' || saved === 'uz' || saved === 'eng') return saved;
-    } catch {
-      // localStorage unavailable (private browsing, security policy)
-    }
-    return 'uz';
-  });
+  // A language the visitor picked always wins. Otherwise it follows where they are; search bots get Uzbek.
+  const [language, setLanguageState] = useState<Language>(() => savedLanguage() ?? (isBot() ? 'uz' : languageForCountry(guessCountry())));
+
+  useEffect(() => {
+    if (savedLanguage() || isBot()) return;
+    let alive = true;
+    visitorCountry().then((country) => {
+      if (alive && !savedLanguage()) setLanguageState(languageForCountry(country));
+    });
+    return () => { alive = false; };
+  }, []);
 
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
