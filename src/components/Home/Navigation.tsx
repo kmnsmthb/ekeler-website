@@ -164,6 +164,23 @@ const Navigation: React.FC<NavigationProps> = ({ showSpacer = true }) => {
     return () => observer.disconnect()
   }, [])
 
+  // Before scrolling, the desktop bar sits inside the page's padding. Once pinned it keeps that same
+  // left edge and width, so the links don't jump sideways when it switches to fixed.
+  const [box, setBox] = useState<{ left: number; width: number } | null>(null)
+  useEffect(() => {
+    const sentinel = sentinelRef.current
+    if (!sentinel) return
+    const measure = () => {
+      const r = sentinel.getBoundingClientRect()
+      setBox((prev) => (prev && prev.left === r.left && prev.width === r.width ? prev : { left: r.left, width: r.width }))
+    }
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(sentinel)
+    window.addEventListener('resize', measure)
+    return () => { ro.disconnect(); window.removeEventListener('resize', measure) }
+  }, [])
+
   useEffect(() => {
     if (!isOpen) return
     const prevHtmlOverflow = document.documentElement.style.overflow
@@ -219,8 +236,12 @@ const Navigation: React.FC<NavigationProps> = ({ showSpacer = true }) => {
         className={cn(
           'fixed top-0 left-0 z-50 w-full border-b border-[#ECECEC] bg-white',
           pinned ? 'lg:fixed' : 'lg:static',
+          pinned && box && 'lg:left-[var(--nav-left)] lg:w-[var(--nav-width)]',
         )}
-        style={{ height: NAV_HEIGHT_PX }}
+        style={{
+          height: NAV_HEIGHT_PX,
+          ...(box ? { ['--nav-left']: `${box.left}px`, ['--nav-width']: `${box.width}px` } : {}),
+        } as React.CSSProperties}
       >
         <div className="box-border flex h-[65px] w-full items-center justify-between px-4 sm:px-6 lg:grid lg:grid-cols-3 lg:px-8 xl:px-[clamp(32px,2rem+1vw,48px)]">
           {/* Desktop: left column */}
