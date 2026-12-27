@@ -6,6 +6,7 @@ import inpus_left_img from "../../assets/Inpus_left_img.webp";
 import inpus_right_img from "../../assets/Inpus_right_img.webp";
 import { useLanguage } from "../../context/LanguageContext";
 import { translations } from "../../locales/translations";
+import { imgAlt } from "../../seo/alts";
 
 interface InpusSectionProps {
   twoColorMode?: boolean;
@@ -87,7 +88,7 @@ const InpusSection: React.FC<InpusSectionProps> = ({
       >
         <AnimatedImage
           src={inpus_left_img}
-          alt=""
+          alt={imgAlt(inpus_left_img)}
           width={300}
           height={260}
           loading="lazy"
@@ -178,7 +179,7 @@ const InpusSection: React.FC<InpusSectionProps> = ({
           >
             <AnimatedImage
               src={inpus_left_img}
-              alt=""
+              alt={imgAlt(inpus_left_img)}
               width={200}
               loading="lazy"
               decoding="async"
@@ -195,7 +196,7 @@ const InpusSection: React.FC<InpusSectionProps> = ({
           >
             <AnimatedImage
               src={inpus_right_img}
-              alt=""
+              alt={imgAlt(inpus_right_img)}
               loading="lazy"
               decoding="async"
               fetchPriority="low"
@@ -211,7 +212,7 @@ const InpusSection: React.FC<InpusSectionProps> = ({
       >
         <AnimatedImage
           src={inpus_right_img}
-          alt=""
+          alt={imgAlt(inpus_right_img)}
           width={300}
           height={260}
           loading="lazy"

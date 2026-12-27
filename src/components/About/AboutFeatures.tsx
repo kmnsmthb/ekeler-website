@@ -1,6 +1,7 @@
 ﻿import React from 'react';
 import { useLanguage } from '../../context/LanguageContext';
 import { getImageUrl, hasSanityImage } from '../../sanity/client';
+import { imgAlt } from "../../seo/alts";
 
 export interface AboutCompanyFeatureData {
   image?: unknown;
@@ -64,7 +65,7 @@ function SanityImage({
     <div ref={divRef} className="w-full h-full">
       <img
         src={url}
-        alt={alt || ''}
+        alt={alt || imgAlt(url)}
         className={`${className} transition-all duration-700 ${loaded ? 'scale-100 blur-0' : 'scale-95 blur-[15px]'}`}
         style={{ opacity: loaded ? 1 : 0.6, clipPath: visible ? 'inset(0 0 0 0)' : initialClip }}
         width={width}

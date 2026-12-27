@@ -5,6 +5,7 @@ import FadeImage from "../../ui/FadeImage";
 import ProductSpecifications, { type ProductDetailData } from "./ProductSpecifications";
 import ProductDetailGrid from "./ProductDetailGrid";
 import { useLanguage } from "../../../context/LanguageContext";
+import { productPath } from "../../../seo/site";
 
 const BASE_URL = import.meta.env.VITE_BACKEND_URL ?? "https://api.ekeler.uz";
 
@@ -14,6 +15,7 @@ function getSuffix(lang: string) {
 
 interface ApiProductDetail {
   id: number;
+  slug?: string | null;
   title_uz: string;
   title_ru: string;
   title_en: string;
@@ -172,7 +174,7 @@ const ProductDetail: React.FC = () => {
       <SEO
         title={p.title}
         description={p.short_description || p.title}
-        canonical={`/products/${p.id ?? ""}`}
+        canonical={productPath(p)}
         ogImage={p.main_image ? buildImageUrl(p.main_image) : undefined}
       />
       {/* HERO: main image + 4 custom_fields */}

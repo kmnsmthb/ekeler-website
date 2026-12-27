@@ -1,7 +1,8 @@
-import { Suspense, lazy } from "react";
-import { Routes, Route } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
-import SEO from "./components/SEO/SEO";
+import { Suspense, lazy, useEffect, useRef } from "react";
+import { Routes, Route, useLocation } from "react-router-dom";
+import { useLanguage } from "./context/LanguageContext";
+import { HREFLANG } from "./seo/site";
+import { PageSEO } from "./components/SEO/SEO";
 import { ErrorBoundary } from "./components/ErrorBoundary/ErrorBoundary";
 import "./App.css";
 import AboutPageSkeleton from "./components/Skeleton/AboutPageSkeleton";
@@ -43,9 +44,27 @@ const BlogHero = lazy(() => import("./components/Blog/BlogHero"));
 const BlogList = lazy(() => import("./components/Blog/BlogList"));
 const BlogPost = lazy(() => import("./components/Blog/BlogPost"));
 
+/**
+ * The edge worker puts structured data (JSON-LD) for the first page into the HTML. It stays while that
+ * page is open, and goes once the visitor moves to another page inside the app.
+ */
+function PageHousekeeping() {
+  const { pathname } = useLocation();
+  const { language } = useLanguage();
+  const first = useRef(pathname);
+  useEffect(() => {
+    document.documentElement.lang = HREFLANG[language];
+  }, [language]);
+  useEffect(() => {
+    if (pathname !== first.current) document.querySelectorAll("script[data-ld]").forEach((s) => s.remove());
+  }, [pathname]);
+  return null;
+}
+
 function App() {
   return (
     <>
+      <PageHousekeeping />
       <div className="w-full overflow-x-clip">
         <Routes>
           {/* HOME */}
@@ -53,31 +72,7 @@ function App() {
             path="/"
             element={
               <>
-                <SEO
-                  title="Ekeler — Sota karton va qadoqlash yechimlari"
-                  description="Ekeler — O'zbekistonda ishlab chiqarilgan sota karton: yengil, mustahkam va qayta ishlanadigan qadoqlash materiali. Istalgan o'lchamda, standart buyurtma 2–3 kunda."
-                  canonical="/"
-                />
-                <Helmet>
-                  <script type="application/ld+json">{JSON.stringify({
-                    "@context": "https://schema.org",
-                    "@type": "LocalBusiness",
-                    "name": "Ekeler",
-                    "description": "O'zbekistonda ishlab chiqarilgan sota karton va qadoqlash mahsulotlari",
-                    "url": "https://ekeler.uz",
-                    "telephone": "+998908088789",
-                    "email": "info@ekeler.uz",
-                    "address": {
-                      "@type": "PostalAddress",
-                      "streetAddress": "Amir Temur 53",
-                      "addressLocality": "Toshkent",
-                      "addressCountry": "UZ"
-                    },
-                    "image": "https://ekeler.uz/og-image.png",
-                    "foundingDate": "2020",
-                    "areaServed": "UZ"
-                  })}</script>
-                </Helmet>
+                <PageSEO path="/" />
                 <div className="p-2 w-full min-h-screen">
                     {/* Mobile spacer: nav is `fixed` on mobile so Hero doesn't slip under it */}
                     <div className="h-[65px] lg:hidden" aria-hidden="true" />
@@ -117,11 +112,7 @@ function App() {
               <ErrorBoundary>
                 <Suspense fallback={<AboutPageSkeleton />}>
                   <>
-                    <SEO
-                      title="Biz haqimizda — Ekeler"
-                      description="Ekeler — 2020-yilda tashkil topgan, O'zbekistonda sota kartonni birinchi ishlab chiqargan kompaniya. Mahalliy ishlab chiqarish, tez yetkazib berish."
-                      canonical="/about"
-                    />
+                    <PageSEO path="/about" />
                     <div className="p-2 w-full min-h-screen">
                       <Navigation />
                       <AboutPage />
@@ -142,11 +133,7 @@ function App() {
               <ErrorBoundary>
                 <Suspense fallback={<ProductsPageSkeleton />}>
                   <>
-                    <SEO
-                      title="Mahsulotlar — Ekeler"
-                      description="Ekeler sota karton mahsulotlari katalogi. Standart va individual o'lchamdagi qadoqlash yechimlari. 2–3 kun ichida yetkazib berish."
-                      canonical="/products"
-                    />
+                    <PageSEO path="/products" />
                     <div className="p-2 w-full min-h-screen">
                       <div className="h-[65px] lg:hidden" aria-hidden="true" />
                       <ProductHero />
@@ -191,11 +178,7 @@ function App() {
               <ErrorBoundary>
                 <Suspense fallback={<Skeleton height="100vh" rounded="0" />}>
                   <>
-                    <SEO
-                      title="Tarmoqlar — Ekeler"
-                      description="Ekeler sota karton yechimlari qo'llaniladigan tarmoqlar: logistika, mebel ishlab chiqarish, oziq-ovqat sanoati va boshqalar."
-                      canonical="/industries"
-                    />
+                    <PageSEO path="/industries" />
                     <div className="px-2 pt-2 w-full">
                       <div className="h-[65px] lg:hidden" aria-hidden="true" />
                       <ServiceHero/>
@@ -219,11 +202,7 @@ function App() {
               <ErrorBoundary>
                 <Suspense fallback={<Skeleton height="100vh" rounded="0" />}>
                   <>
-                    <SEO
-                      title="Aloqa — Ekeler"
-                      description="Ekeler bilan bog'laning: +998 90 808-87-89, info@ekeler.uz. Amir Temur 53, Toshkent. Buyurtma berish va konsultatsiya uchun murojaat qiling."
-                      canonical="/contact-us"
-                    />
+                    <PageSEO path="/contact-us" />
                     <div className="p-2 w-full min-h-screen">
                       <Navigation />
                       <ContactPage />
@@ -280,7 +259,7 @@ function App() {
             element={
               <Suspense fallback={<Skeleton height="100vh" rounded="0" />}>
                 <>
-                  <SEO title="Maxfiylik siyosati — Ekeler" description="Ekeler veb-saytining maxfiylik siyosati." canonical="/privacy-policy" noindex />
+                  <PageSEO path="/privacy-policy" />
                   <PrivacyPolicyPage />
                 </>
               </Suspense>
@@ -293,7 +272,7 @@ function App() {
             element={
               <Suspense fallback={<Skeleton height="100vh" rounded="0" />}>
                 <>
-                  <SEO title="Foydalanish shartlari — Ekeler" description="Ekeler veb-saytining foydalanish shartlari." canonical="/terms-of-use" noindex />
+                  <PageSEO path="/terms-of-use" />
                   <TermsOfUsePage />
                 </>
               </Suspense>

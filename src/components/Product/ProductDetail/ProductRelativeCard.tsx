@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import FadeImage from "../../ui/FadeImage";
 import { useLanguage } from "../../../context/LanguageContext";
+import { productPath } from "../../../seo/site";
 
 const BASE_URL = import.meta.env.VITE_BACKEND_URL ?? "https://api.ekeler.uz";
 
@@ -9,10 +10,11 @@ function getSuffix(lang: string) {
   return lang === 'eng' ? 'en' : lang;
 }
 
-function pickProduct(product: any, lang: string): { id: number; title: string; short_description: string; main_image: string } {
+function pickProduct(product: any, lang: string): { id: number; slug: string | null; title: string; short_description: string; main_image: string } {
   const suffix = getSuffix(lang);
   return {
     id: product.id,
+    slug: product.slug ?? null,
     title: product[`title_${suffix}`] || product.title || product.title_uz || '',
     short_description: product[`short_description_${suffix}`] || product.short_description || product.short_description_uz || '',
     main_image: product.main_image || '',
@@ -24,10 +26,10 @@ function buildImageUrl(path: string): string {
   return path.startsWith("http") ? path : `${BASE_URL}${path}`;
 }
 
-const ProductCard: React.FC<ReturnType<typeof pickProduct>> = ({ id, title, short_description, main_image }) => {
+const ProductCard: React.FC<ReturnType<typeof pickProduct>> = ({ id, slug, title, short_description, main_image }) => {
   return (
     <Link
-      to={`/products/${id}`}
+      to={productPath({ id, slug })}
       className="group flex h-[clamp(300px,20rem+4vw,480px)] w-full cursor-pointer flex-col items-center justify-center rounded-2xl border border-[#F1F1F1] bg-white p-5 transition-all duration-300 hover:-translate-y-1.5 hover:border-gray-200 hover:shadow-xl sm:p-6 lg:p-8"
     >
       <FadeImage

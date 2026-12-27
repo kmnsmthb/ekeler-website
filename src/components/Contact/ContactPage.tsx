@@ -5,6 +5,7 @@ import { useLanguage } from "../../context/LanguageContext";
 import type { Language } from "../../context/LanguageContext";
 import { useStickyColumn } from "../../hooks/useStickyColumn";
 import ContactForm from "./ContactForm";
+import { imgAlt } from "../../seo/alts";
 
 
 
@@ -55,7 +56,7 @@ export const ContactPage: React.FC = () => {
                 </span>
                 <img
                   src={contactMiniImage}
-                  alt={t.miniAlt}
+                  alt={imgAlt(contactMiniImage)}
                   className={`h-[110px] w-[180px] shrink-0 rounded-lg object-cover transition-all duration-700 sm:h-[200px] sm:w-[500px] ${
                     miniLoaded ? 'opacity-100 blur-0' : 'opacity-0 blur-[15px]'
                   }`}
@@ -67,9 +68,9 @@ export const ContactPage: React.FC = () => {
                 />
               </div>
 
-              <h2 className="max-w-[400px] mt-[94px] whitespace-pre-line break-words font-['Inter'] text-[26px] font-normal leading-[34px] text-[#1B1D20] sm:text-[32px] sm:leading-[42px] lg:text-[40px] lg:leading-[48px] xl:max-w-[600px]">
+              <h1 className="max-w-[400px] mt-[94px] whitespace-pre-line break-words font-['Inter'] text-[26px] font-normal leading-[34px] text-[#1B1D20] sm:text-[32px] sm:leading-[42px] lg:text-[40px] lg:leading-[48px] xl:max-w-[600px]">
                 {t.title}
-              </h2>
+              </h1>
             </div>
 
             <ContactForm />
@@ -83,7 +84,7 @@ export const ContactPage: React.FC = () => {
             >
               <img
                 src={contactMainImage}
-                alt={t.mainAlt}
+                alt={imgAlt(contactMainImage)}
                 className={`block object-cover w-full h-full transition-all duration-700 ${
                   mainLoaded ? 'opacity-100 blur-0' : 'opacity-0 blur-[15px]'
                 }`}

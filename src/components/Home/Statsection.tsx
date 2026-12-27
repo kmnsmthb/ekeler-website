@@ -4,6 +4,7 @@ import { translations } from "../../locales/translations";
 import imageUrl from "../../assets/home_stat_img.webp";
 import BlurImage from "../ui/BlurImage";
 import { useRevealOnScroll } from "../../hooks/useRevealOnScroll";
+import { imgAlt } from "../../seo/alts";
 
 interface StatItem {
   value: string;
@@ -145,7 +146,7 @@ const StatsSection: React.FC<StatsSectionProps> = ({
         {imageUrl && (
           <BlurImage
             src={imageUrl}
-            alt="Stats section"
+            alt={imgAlt(imageUrl)}
             width={600}
             height={400}
             className="rounded-xl md:rounded-2xl h-auto w-full max-h-[700px] object-cover md:h-[calc(80vh-80px)] md:max-h-[720px]"

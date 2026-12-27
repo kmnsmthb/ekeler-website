@@ -1,16 +1,16 @@
 import React, { useMemo, useState } from 'react';
 import productHeroBg from '../../assets/product_hero.png';
 import { useLanguage } from '../../context/LanguageContext';
+import { PAGE_H1 } from "../../seo/site";
 
 const ProductHero: React.FC = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   const logoText = {
     uz: "Katalog",
     ru: "Каталог",
     eng: "Catalog",
   };
-  const altText = { uz: "Mahsulot fon rasmi", ru: "Фоновое изображение продукта", eng: "Product background" };
 
   const bgImage = productHeroBg;
 
@@ -29,11 +29,12 @@ const ProductHero: React.FC = () => {
         opacity: imageLoaded ? 1 : 0,
       }}
     >
+      <h1 className="sr-only">{PAGE_H1["/products"][language]}</h1>
       {/* Background image */}
       {bgImage ? (
         <img
           src={productHeroBg}
-          alt={t(altText)}
+          alt=""
           className="object-cover absolute inset-0 w-full h-full transition-all duration-700 rounded-[8px]"
           loading="eager"
           decoding="async"
@@ -47,7 +48,7 @@ const ProductHero: React.FC = () => {
 
       {/* Bottom infinite marquee text */}
       {marqueeSegment && (
-        <div className="absolute bottom-0 left-0 w-full overflow-hidden pointer-events-none select-none z-[2]">
+        <div className="absolute bottom-0 left-0 w-full overflow-hidden pointer-events-none select-none z-[2]" aria-hidden="true">
           <div className="flex w-max will-change-transform animate-marquee">
             <p className="shrink-0 whitespace-nowrap text-[18vw] font-normal leading-normal tracking-tight text-[#FFFFFF]/95 sm:text-[14vw]">
               {marqueeSegment}

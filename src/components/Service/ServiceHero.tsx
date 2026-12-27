@@ -1,16 +1,16 @@
 import React, { useMemo, useState } from "react";
 import productHeroBg from "../../assets/BlogHero_bg.webp";
 import { useLanguage } from "../../context/LanguageContext";
+import { PAGE_H1 } from "../../seo/site";
 
 const ServiceHero: React.FC = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   const logoText = {
     uz: "Tarmoqlar",
     ru: "Отрасли",
     eng: "Industries",
   };
-  const altText = { uz: "Xizmat fon rasmi", ru: "Фоновое изображение отраслей", eng: "Industries background" };
 
   const logo = useMemo(() => t(logoText), [t, logoText]);
   const [loaded, setLoaded] = useState(false);
@@ -18,10 +18,11 @@ const ServiceHero: React.FC = () => {
   return (
     // Responsive: mobilda minimal balandlik va kichikroq radius
     <section className="box-border overflow-hidden relative w-full h-[calc(60svh-66px)] lg:h-[calc(100svh-73px)] mb-[10px] lg:mb-0 transition-[clip-path,opacity] duration-[2000ms] ease-out rounded-[8px]">
+      <h1 className="sr-only">{PAGE_H1["/industries"][language]}</h1>
       {/* Background */}
       <img
         src={productHeroBg}
-        alt={t(altText)}
+        alt=""
         className={`object-cover absolute inset-0 w-full h-full transition-all duration-700 ${
           loaded ? 'opacity-100 blur-0' : 'opacity-0 blur-[15px]'
         }`}
@@ -36,7 +37,7 @@ const ServiceHero: React.FC = () => {
       <div className="absolute inset-0 bg-black/15" />
 
       {/* Animated Marquee */}
-      <div className="absolute inset-x-0 overflow-hidden pointer-events-none select-none bottom-6">
+      <div className="absolute inset-x-0 overflow-hidden pointer-events-none select-none bottom-6" aria-hidden="true">
         <div
           className="flex w-max whitespace-nowrap will-change-transform animate-marquee"
         >

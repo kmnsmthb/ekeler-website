@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { Link } from "react-router-dom";
 import FadeImage from "../ui/FadeImage";
 import { useLanguage } from "../../context/LanguageContext";
+import { productPath } from "../../seo/site";
 
 const BASE_URL = import.meta.env.VITE_BACKEND_URL ?? "https://api.ekeler.uz";
 const PAGE_SIZE = 9;
@@ -10,10 +11,11 @@ function getSuffix(lang: string) {
   return lang === 'eng' ? 'en' : lang;
 }
 
-function pickProduct(product: any, lang: string): { id: number; title: string; short_description: string; main_image: string } {
+function pickProduct(product: any, lang: string): { id: number; slug: string | null; title: string; short_description: string; main_image: string } {
   const suffix = getSuffix(lang);
   return {
     id: product.id,
+    slug: product.slug ?? null,
     title: product[`title_${suffix}`] || product.title || product.title_uz || '',
     short_description: product[`short_description_${suffix}`] || product.short_description || product.short_description_uz || '',
     main_image: product.main_image || '',
@@ -101,7 +103,7 @@ const ProductGrid: React.FC = () => {
           return (
             <Link
               key={product.id}
-              to={`/products/${product.id}`}
+              to={productPath(product)}
               className="block overflow-hidden relative w-full rounded-[8px] border transition-all duration-300 group border-neutral-200 hover:border-neutral-300 hover:shadow-lg"
             >
               {/* Image — full card width & height */}

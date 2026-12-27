@@ -4,6 +4,7 @@ import inpus_left_img from "../../assets/redyImg_left.webp";
 import inpus_right_img from "../../assets/redyimg_right.webp";
 import { useLanguage } from "../../context/LanguageContext";
 import { translations } from "../../locales/translations";
+import { imgAlt } from "../../seo/alts";
 
 interface CtaSectionProps {
   badgeText?: any;
@@ -65,7 +66,7 @@ const CatalogCtaSection: React.FC<CtaSectionProps> = ({
       >
         <ProductImage
           src={inpus_left_img}
-          alt=""
+          alt={imgAlt(inpus_left_img)}
           width={250}
           height={260}
           loading="lazy"
@@ -84,7 +85,7 @@ const CatalogCtaSection: React.FC<CtaSectionProps> = ({
           <div className="relative h-[120px] w-[180px] overflow-hidden rounded-b-[12px] rounded-t-none shadow-sm">
             <ProductImage
               src={inpus_left_img}
-              alt=""
+              alt={imgAlt(inpus_left_img)}
               loading="lazy"
               decoding="async"
               fetchPriority="low"
@@ -98,7 +99,7 @@ const CatalogCtaSection: React.FC<CtaSectionProps> = ({
           <div className="relative h-[120px] w-[180px] overflow-hidden rounded-b-[12px] rounded-t-none shadow-sm">
             <ProductImage
               src={inpus_right_img}
-              alt=""
+              alt={imgAlt(inpus_right_img)}
               loading="lazy"
               decoding="async"
               fetchPriority="low"
@@ -129,7 +130,7 @@ const CatalogCtaSection: React.FC<CtaSectionProps> = ({
       >
         <ProductImage
           src={inpus_right_img}
-          alt=""
+          alt={imgAlt(inpus_right_img)}
           width={250}
           height={250}
           loading="lazy"

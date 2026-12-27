@@ -1,5 +1,8 @@
 import React, { useMemo } from "react";
 import { ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
+import SEO from "../SEO/SEO";
+import { NOT_FOUND_TITLE } from "../../seo/site";
 import commentBg from "../../assets/Comment_bg.webp";
 import subtract from "../../assets/Subtract.svg";
 import { useLanguage } from "../../context/LanguageContext";
@@ -58,6 +61,7 @@ export const NotFoundPage: React.FC = () => {
       className="relative flex h-[calc(100dvh-65px)] w-full items-center justify-center overflow-hidden rounded-[8px] bg-cover bg-center bg-no-repeat"
       style={{ backgroundImage: `url(${commentBg})` }}
     >
+      <SEO title={NOT_FOUND_TITLE[language]} description={t.subtitle} noindex />
       <div className="flex relative z-10 flex-col gap-6 items-center px-4 text-center text-white">
         <div className="mb-4 w-full overflow-hidden">
           <div className="flex w-max will-change-transform animate-marquee">
@@ -72,8 +76,8 @@ export const NotFoundPage: React.FC = () => {
           {t.subtitle}
         </p>
 
-        <a
-          href="/"
+        <Link
+          to="/"
           className="group inline-flex flex-col items-center text-white hover:text-white/80 cursor-pointer transition-all duration-700 ease-out"
         >
           <span className="inline-flex items-center gap-2">
@@ -96,7 +100,7 @@ export const NotFoundPage: React.FC = () => {
             <span className="absolute bottom-0 left-0 h-[1px] w-full bg-white/40 transition-colors duration-500 group-hover:bg-transparent" />
             <span className="absolute bottom-0 left-0 h-[1.5px] w-full origin-left scale-x-0 bg-white transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:scale-x-100" />
           </div>
-        </a>
+        </Link>
       </div>
       <style>{`
         @keyframes marquee {

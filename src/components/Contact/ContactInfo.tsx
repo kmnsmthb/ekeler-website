@@ -182,7 +182,7 @@ export const ContactInfo: React.FC = () => {
         <div className="flex flex-col gap-12 lg:flex-row lg:items-center lg:justify-between">
           {/* CHAP — kontakt ma'lumotlari */}
           <div className="flex flex-col w-full min-w-0 ml-0 lg:w-1/2 lg:ml-6">
-            <AboutCompanyContentBlock data={DEFAULT_CONTENT_DATA} stacked descriptionClassName={DESCRIPTION_CLASS}>
+            <AboutCompanyContentBlock data={DEFAULT_CONTENT_DATA} stacked titleAs="p" descriptionClassName={DESCRIPTION_CLASS}>
               <div className="relative w-full h-[240px] mt-10 mb-6 overflow-hidden rounded-lg bg-neutral-100 sm:h-[300px] sm:w-[480px] lg:mt-0 lg:hidden">
                 {!desktop && <OfficeMap />}
               </div>

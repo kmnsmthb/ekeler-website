@@ -7,6 +7,7 @@ import Call from "../../assets/call.svg";
 import LocationIcon from "../../assets/location.svg";
 import imageUrl from "../../assets/Home_Contact_img.webp";
 import { useRevealOnScroll } from "../../hooks/useRevealOnScroll";
+import { imgAlt } from "../../seo/alts";
 
 interface ContactSectionProps {
   eyebrow?: any;
@@ -83,7 +84,7 @@ const ContactSection: React.FC<ContactSectionProps> = ({
           >
             <AnimatedImage
               src={imageUrl}
-              alt="Contact section"
+              alt={imgAlt(imageUrl)}
               width={600}
               height={400}
               loading="lazy"

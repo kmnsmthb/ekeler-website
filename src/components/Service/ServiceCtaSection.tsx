@@ -220,6 +220,7 @@ import { ArrowUpRight } from "lucide-react";
 import inpus_left_img from "../../assets/Home_Contact_img.webp";
 import inpus_right_img from "../../assets/redyimg_right.webp";
 import { useLanguage } from "../../context/LanguageContext";
+import { imgAlt } from "../../seo/alts";
 
 interface ServiceCtaSectionProps {
   badgeText?: any;
@@ -286,7 +287,7 @@ const ServiceCtaSection: React.FC<ServiceCtaSectionProps> = ({
       >
         <img
           src={inpus_left_img}
-          alt=""
+          alt={imgAlt(inpus_left_img)}
           width={300}
           height={260}
           loading="lazy"
@@ -311,7 +312,7 @@ const ServiceCtaSection: React.FC<ServiceCtaSectionProps> = ({
           <div className="relative h-[120px] w-[160px] overflow-hidden rounded-b-[12px] rounded-t-none shadow-sm">
             <img
               src={inpus_left_img}
-              alt=""
+              alt={imgAlt(inpus_left_img)}
               loading="lazy"
               decoding="async"
               fetchPriority="low"
@@ -330,7 +331,7 @@ const ServiceCtaSection: React.FC<ServiceCtaSectionProps> = ({
           <div className="relative h-[120px] w-[160px] overflow-hidden rounded-b-[12px] rounded-t-none shadow-sm">
             <img
               src={inpus_right_img}
-              alt=""
+              alt={imgAlt(inpus_right_img)}
               loading="lazy"
               decoding="async"
               fetchPriority="low"
@@ -400,7 +401,7 @@ const ServiceCtaSection: React.FC<ServiceCtaSectionProps> = ({
       >
         <img
           src={inpus_right_img}
-          alt=""
+          alt={imgAlt(inpus_right_img)}
           width={300}
           height={250}
           loading="lazy"

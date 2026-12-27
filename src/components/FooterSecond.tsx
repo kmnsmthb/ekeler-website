@@ -2,6 +2,7 @@
 // import { ArrowUpRight, Phone, Mail, MapPin } from "lucide-react";
 // import backgroundImageUrl from "../assets/Footer_second.webp";
 // import { useLanguage } from "../context/LanguageContext";
+import { Link } from "react-router-dom";
 
 // export interface FooterLink {
 //   label?: Record<string, string> | string;
@@ -218,7 +219,7 @@ export interface FooterLink {
 }
 
 const DEFAULT_NAV_LINKS: FooterLink[] = [
-  { label: { ru: "Главная", uz: "Bosh sahifa", eng: "Home" }, href: "/home" },
+  { label: { ru: "Главная", uz: "Bosh sahifa", eng: "Home" }, href: "/" },
   { label: { ru: "О нас", uz: "Biz haqimizda", eng: "About" }, href: "/about" },
   { label: { ru: "Отрасли", uz: "Tarmoqlar", eng: "Industries" }, href: "/industries" },
   { label: { ru: "Продукты", uz: "Mahsulotlar", eng: "Products" }, href: "/products" },
@@ -269,8 +270,8 @@ const FooterSecond: React.FC = () => {
                     {t(heading)}
                   </h2>
                   {ctaText && ctaLink && (
-                    <a
-                      href={ctaLink}
+                    <Link
+                      to={ctaLink}
                       className="group relative inline-flex flex-col items-start text-[clamp(14px,0.85rem+0.1vw,15px)] text-[#1B1D20] hover:text-[#E88029] mt-8 pb-2 cursor-pointer transition-all duration-700 ease-out"
                     >
                       <span className="inline-flex items-center gap-2">
@@ -288,7 +289,7 @@ const FooterSecond: React.FC = () => {
                       </span>
                       <span className="absolute bottom-0 left-0 h-[1px] w-full bg-[#ECECEC] transition-colors duration-500 group-hover:bg-transparent" />
                       <span className="absolute bottom-0 left-0 h-[1.5px] w-full origin-left scale-x-0 bg-[#1B1D20] transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:scale-x-100" />
-                    </a>
+                    </Link>
                   )}
                 </div>
               )}
@@ -302,8 +303,8 @@ const FooterSecond: React.FC = () => {
                   <ul className="space-y-4">
                     {safeNavLinks.map((link: FooterLink, i: number) => (
                       <li key={link.href || String(i)}>
-                        <a
-                          href={link.href}
+                        <Link
+                          to={link.href}
                           className="group inline-flex items-center text-[#1B1D20] hover:text-[#E88029] transition-colors duration-300"
                         >
                           <div className="relative overflow-hidden h-[1.5em] leading-[1.5em]">
@@ -316,7 +317,7 @@ const FooterSecond: React.FC = () => {
                               </span>
                             </div>
                           </div>
-                        </a>
+                        </Link>
                       </li>
                     ))}
                   </ul>
@@ -359,7 +360,7 @@ const FooterSecond: React.FC = () => {
               {(phone || email || address) && (
                 <div>
                   {contactLabel && (
-                    <a href="/contact-us" className="font-inter font-normal text-[12px] leading-[16px] tracking-[-0.02em] sm:font-inter sm:text-[14px] sm:leading-[22px] text-[#1B1D20] inline-block mb-5 border-b border-[#ECECEC] pb-1 transition-colors duration-300 hover:text-[#E88029] hover:border-[#E88029]">{t(contactLabel)}</a>
+                    <Link to="/contact-us" className="font-inter font-normal text-[12px] leading-[16px] tracking-[-0.02em] sm:font-inter sm:text-[14px] sm:leading-[22px] text-[#1B1D20] inline-block mb-5 border-b border-[#ECECEC] pb-1 transition-colors duration-300 hover:text-[#E88029] hover:border-[#E88029]">{t(contactLabel)}</Link>
                   )}
                   <ul className="space-y-4">
                     {phone && (

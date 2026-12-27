@@ -4,6 +4,7 @@ import inpus_left_img from "../../assets/home_features_img.webp";
 import inpus_right_img from "../../assets/home_feature_secont_img.webp";
 import { useLanguage } from "../../context/LanguageContext";
 import { translations } from "../../locales/translations";
+import { imgAlt } from "../../seo/alts";
 
 interface InpusSectionProps {
   twoColorMode?: boolean;
@@ -72,7 +73,7 @@ const FeaturesSection: React.FC<InpusSectionProps> = ({
       >
         <AnimatedImage
           src={inpus_left_img}
-          alt=""
+          alt={imgAlt(inpus_left_img)}
           width={300}
           height={260}
           loading="lazy"
@@ -97,7 +98,7 @@ const FeaturesSection: React.FC<InpusSectionProps> = ({
           <div className="relative h-[110px] w-[160px] overflow-hidden rounded-b-[12px] rounded-t-none shadow-sm">
             <AnimatedImage
               src={inpus_left_img}
-              alt=""
+              alt={imgAlt(inpus_left_img)}
               loading="lazy"
               decoding="async"
               fetchPriority="low"
@@ -116,7 +117,7 @@ const FeaturesSection: React.FC<InpusSectionProps> = ({
           <div className="relative h-[110px] w-[160px] overflow-hidden rounded-b-[12px] rounded-t-none shadow-sm">
             <AnimatedImage
               src={inpus_right_img}
-              alt=""
+              alt={imgAlt(inpus_right_img)}
               loading="lazy"
               decoding="async"
               fetchPriority="low"
@@ -161,7 +162,7 @@ const FeaturesSection: React.FC<InpusSectionProps> = ({
       >
         <AnimatedImage
           src={inpus_right_img}
-          alt=""
+          alt={imgAlt(inpus_right_img)}
           width={300}
           height={250}
           loading="lazy"

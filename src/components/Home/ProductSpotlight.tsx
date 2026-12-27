@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { useLanguage } from "../../context/LanguageContext";
+import { productPath } from "../../seo/site";
 
 const BASE_URL = import.meta.env.VITE_BACKEND_URL ?? "https://api.ekeler.uz";
 
@@ -11,7 +12,7 @@ const L = {
   more: { uz: "Batafsil", ru: "Подробнее", eng: "View details" },
 };
 
-type Raw = Record<string, unknown> & { id: number; main_image?: string };
+type Raw = Record<string, unknown> & { id: number; slug?: string | null; main_image?: string };
 
 const imageUrl = (src?: string) => (!src ? "" : src.startsWith("http") ? src : `${BASE_URL}${src}`);
 
@@ -46,7 +47,7 @@ const ProductSpotlight: React.FC = () => {
           const title = pick(p, "title");
           return (
             <div key={p.id} className="grid grid-cols-1 items-center gap-6 rounded-2xl bg-[#f5f5f4] p-5 sm:p-8 md:grid-cols-2 md:gap-12 md:p-12">
-              <Link to={`/products/${p.id}`} className="flex justify-center overflow-hidden rounded-xl bg-[#ebebea]">
+              <Link to={productPath(p)} className="flex justify-center overflow-hidden rounded-xl bg-[#ebebea]">
                 <img src={imageUrl(p.main_image)} alt={title} loading="lazy" className="h-auto max-h-[380px] w-full object-contain transition-transform duration-500 hover:scale-[1.03]" />
               </Link>
               <div className="flex flex-col gap-5">
@@ -59,7 +60,7 @@ const ProductSpotlight: React.FC = () => {
                   >
                     {t(L.quote)}
                   </Link>
-                  <Link to={`/products/${p.id}`} className="group inline-flex items-center gap-2 text-[15px] font-medium text-[#1B1D20] hover:text-[#E88029]">
+                  <Link to={productPath(p)} className="group inline-flex items-center gap-2 text-[15px] font-medium text-[#1B1D20] hover:text-[#E88029]">
                     {t(L.more)}
                     <ArrowUpRight size={16} className="text-[#E88029] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </Link>

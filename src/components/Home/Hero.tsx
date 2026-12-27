@@ -4,6 +4,7 @@ import { Phone, Mail, ArrowUpRight } from 'lucide-react'
 import { useLanguage } from '../../context/LanguageContext'
 import type { LocalizedString } from '../../context/LanguageContext'
 import { translations } from '../../locales/translations'
+import { imgAlt } from "../../seo/alts";
 
 const HERO_QUOTE = { uz: "Narxni bilish", ru: "Узнать цену", eng: "Get a price" };
 
@@ -59,7 +60,7 @@ const Hero: React.FC<HeroProps> = ({
           <div className="absolute inset-0 rounded-[8px]">
             <img
               src={backgroundImage}
-              alt="Hero background"
+              alt={imgAlt(backgroundImage)}
               width={1920}
               className="w-full h-full rounded-[8px] object-cover"
               fetchPriority="high"
@@ -86,7 +87,7 @@ const Hero: React.FC<HeroProps> = ({
           {titleWords.map((word, i) => (
             <span
               key={`${word}-${i}`}
-              className="inline-block overflow-hidden mr-2 align-bottom"
+              className="inline-block overflow-hidden align-bottom"
             >
               <span
                 className="inline-block word-anim"
@@ -101,7 +102,7 @@ const Hero: React.FC<HeroProps> = ({
                 {word}
               </span>
             </span>
-          ))}
+          )).flatMap((el, i) => (i === 0 ? [el] : [" ", el]))}
         </h1>
 
         <div className="mt-[clamp(16px,1rem+1vw,32px)] flex flex-wrap items-center gap-x-8 gap-y-3">

@@ -2,11 +2,12 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import FadeImage from "../ui/FadeImage";
-import SEO from "../SEO/SEO";
+import { PageSEO } from "../SEO/SEO";
 import leftImg from "../../assets/Inpus_left_img.webp";
 import rightImg from "../../assets/Inpus_right_img.webp";
 import { useLanguage } from "../../context/LanguageContext";
 import { BASE_URL, formatDate, localizePost, readingMinutes, type ApiPost, type Post } from "./blogApi";
+import { imgAlt } from "../../seo/alts";
 
 const PAGE_SIZE = 10;
 
@@ -54,7 +55,7 @@ const BlogIntro: React.FC = () => {
       <div className="absolute left-6 top-0 hidden h-[clamp(160px,10rem+2vw,240px)] w-[clamp(180px,12rem+3vw,270px)] overflow-hidden md:block lg:left-16">
         <img
           src={leftImg}
-          alt=""
+          alt={imgAlt(leftImg)}
           loading="lazy"
           className={`h-full w-full rounded-[8px] object-cover transition-transform duration-1000 ease-out ${inView ? "translate-y-0" : "-translate-y-full"}`}
         />
@@ -72,7 +73,7 @@ const BlogIntro: React.FC = () => {
       <div className="absolute bottom-0 right-6 hidden h-[clamp(160px,10rem+2vw,240px)] w-[clamp(180px,12rem+3vw,270px)] overflow-hidden md:block lg:right-16">
         <img
           src={rightImg}
-          alt=""
+          alt={imgAlt(rightImg)}
           loading="lazy"
           className={`h-full w-full rounded-[8px] object-cover transition-transform duration-1000 ease-out ${inView ? "translate-y-0" : "translate-y-full"}`}
         />
@@ -164,7 +165,7 @@ const BlogList: React.FC = () => {
 
   return (
     <>
-      <SEO title="Blog — Ekeler" description={t(L.seoDesc)} canonical="/blog" />
+      <PageSEO path="/blog" />
       <BlogIntro />
 
       <section className="mx-auto w-full max-w-[1540px] bg-white px-2 pb-16 pt-[clamp(40px,2rem+2vw,80px)] sm:px-4">

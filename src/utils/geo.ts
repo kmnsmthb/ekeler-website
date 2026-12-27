@@ -35,6 +35,9 @@ let pending: Promise<string> | null = null;
 export function visitorCountry(): Promise<string> {
   if (pending) return pending;
   pending = (async () => {
+    // The edge worker writes the visitor's country into the page; no request needed then.
+    const fromPage = document.querySelector<HTMLMetaElement>('meta[name="ekeler-country"]')?.content;
+    if (fromPage && /^[A-Z]{2}$/.test(fromPage) && fromPage !== 'XX' && fromPage !== 'T1') return fromPage;
     try {
       const cached = sessionStorage.getItem('ekeler_country');
       if (cached) return cached;

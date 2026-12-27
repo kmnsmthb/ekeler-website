@@ -16,6 +16,7 @@ import block370_2 from '../../assets/about_sird.jpg';
 import block350_1 from '../../assets/about_four.jpg';
 import block350_2 from '../../assets/about_five.avif';
 import aboutFeatureImg from '../../assets/about_six.avif';
+import { imgAlt } from "../../seo/alts";
 
 const DEFAULT_IMAGE_DATA: AboutCompanyImageData = {
   image: aboutMainImg,
@@ -152,7 +153,7 @@ function SanityImage({
     <div ref={divRef} className="w-full h-full">
       <img
         src={url}
-        alt={alt || ''}
+        alt={alt || imgAlt(url)}
         className={`${className} transition-all duration-700 ${loaded ? 'scale-100 blur-0' : 'scale-95 blur-[15px]'}`}
         style={{ opacity: loaded ? 1 : 0.6, clipPath: visible ? 'inset(0 0 0 0)' : initialClip }}
         width={width}

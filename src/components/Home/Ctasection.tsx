@@ -223,6 +223,7 @@ import inpus_left_img from "../../assets/home_features_img.webp";
 import inpus_right_img from "../../assets/redyimg_right.webp";
 import { useLanguage } from "../../context/LanguageContext";
 import { translations } from "../../locales/translations";
+import { imgAlt } from "../../seo/alts";
 
 interface CtaSectionProps {
   badgeText?: any;
@@ -290,7 +291,7 @@ const CtaSection: React.FC<CtaSectionProps> = ({
       >
         <img
           src={inpus_left_img}
-          alt=""
+          alt={imgAlt(inpus_left_img)}
           width={300}
           height={260}
           loading="lazy"
@@ -314,7 +315,7 @@ const CtaSection: React.FC<CtaSectionProps> = ({
           <div className="relative h-[120px] w-[180px] overflow-hidden rounded-b-[12px] rounded-t-none shadow-sm">
             <img
               src={inpus_left_img}
-              alt=""
+              alt={imgAlt(inpus_left_img)}
               loading="lazy"
               decoding="async"
               fetchPriority="low"
@@ -332,7 +333,7 @@ const CtaSection: React.FC<CtaSectionProps> = ({
           <div className="relative h-[120px] w-[180px] overflow-hidden rounded-b-[12px] rounded-t-none shadow-sm">
             <img
               src={inpus_right_img}
-              alt=""
+              alt={imgAlt(inpus_right_img)}
               loading="lazy"
               decoding="async"
               fetchPriority="low"
@@ -404,7 +405,7 @@ const CtaSection: React.FC<CtaSectionProps> = ({
       >
         <img
           src={inpus_right_img}
-          alt=""
+          alt={imgAlt(inpus_right_img)}
           width={300}
           height={250}
           loading="lazy"
