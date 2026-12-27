@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import productHeroBg from '../../assets/product_hero.png';
+import productHeroBg from '../../assets/product_hero.webp';
 import { useLanguage } from '../../context/LanguageContext';
 import { PAGE_H1 } from "../../seo/site";
 

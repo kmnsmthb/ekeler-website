@@ -39,7 +39,7 @@ const ProductSpotlight: React.FC = () => {
 
   return (
     <section className="mx-auto my-12 w-full max-w-[1500px] px-4 sm:px-6 md:my-20 md:px-16">
-      <span className="mb-6 inline-block rounded-full border border-white/30 px-4 py-1.5 font-['Inter'] text-[14px] text-white">
+      <span className="mb-6 inline-block rounded-full border border-white/30 px-4 py-1.5 font-inter text-[14px] text-white">
         {t(L.badge)}
       </span>
       <div className="grid gap-4">

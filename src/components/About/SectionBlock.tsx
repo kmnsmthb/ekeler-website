@@ -147,7 +147,7 @@ export default function SectionBlock({
     <div className="flex flex-col md:flex-row gap-4 md:gap-12 w-full max-w-[900px]">
       <div className="md:w-[150px] shrink-0">
         {label && (
-          <h3 className="font-['Inter'] font-normal text-[10px] leading-[18px] tracking-[0.08em] uppercase text-[#1B1D20]">
+          <h3 className="font-inter font-normal text-[10px] leading-[18px] tracking-[0.08em] uppercase text-[#1B1D20]">
             {t(label)}
           </h3>
         )}
@@ -155,7 +155,7 @@ export default function SectionBlock({
 
       <div className="flex-1 flex flex-col gap-6 min-w-0">
         {(boldPrefix || text) && (
-          <p className="font-['Inter'] font-normal text-[14px] leading-[22px] text-neutral-600 whitespace-pre-line">
+          <p className="font-inter font-normal text-[14px] leading-[22px] text-neutral-600 whitespace-pre-line">
             {boldPrefix && (
               <span className="font-semibold text-[#1B1D20]">{t(boldPrefix)} </span>
             )}
@@ -166,7 +166,7 @@ export default function SectionBlock({
         {quoteText && t(quoteText) && (
           <div className="flex gap-4">
             <Quote className="text-[#1B1D20] shrink-0 fill-current rotate-180" size={24} />
-            <p className="font-['Inter'] font-normal text-[14px] leading-[22px] text-[#1B1D20]">
+            <p className="font-inter font-normal text-[14px] leading-[22px] text-[#1B1D20]">
               {t(quoteText)}
             </p>
           </div>

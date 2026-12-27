@@ -153,10 +153,10 @@ const InpusSection: React.FC<InpusSectionProps> = ({
           <span className="inline-flex gap-6 items-center">
             <div className="contact-text-wrapper relative overflow-hidden h-[1.2em]">
               <div className="contact-text-inner flex flex-col transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:-translate-y-1/2">
-                <p className="whitespace-nowrap text-[clamp(13px,0.8rem+0.1vw,16px)] font-['Inter'] font-normal leading-[1.2em] text-[#1B1D20]">
+                <p className="whitespace-nowrap text-[clamp(13px,0.8rem+0.1vw,16px)] font-inter font-normal leading-[1.2em] text-[#1B1D20]">
                   {buttonLabel}
                 </p>
-                <p className="whitespace-nowrap text-[clamp(13px,0.8rem+0.1vw,16px)] font-['Inter'] font-medium leading-[1.2em] text-[#1B1D20]">
+                <p className="whitespace-nowrap text-[clamp(13px,0.8rem+0.1vw,16px)] font-inter font-medium leading-[1.2em] text-[#1B1D20]">
                   {buttonLabel}
                 </p>
               </div>

@@ -108,7 +108,7 @@ const Hero: React.FC<HeroProps> = ({
         <div className="mt-[clamp(16px,1rem+1vw,32px)] flex flex-wrap items-center gap-x-8 gap-y-3">
         <Link
           to="/contact-us"
-          className="inline-flex min-h-[44px] items-center rounded-full bg-[#E88029] px-6 py-3 font-['Inter'] text-[clamp(14px,0.85rem+0.2vw,17px)] font-medium text-white transition-opacity hover:opacity-90"
+          className="inline-flex min-h-[44px] items-center rounded-full bg-[#E88029] px-6 py-3 font-inter text-[clamp(14px,0.85rem+0.2vw,17px)] font-medium text-white transition-opacity hover:opacity-90"
         >
           {t(HERO_QUOTE)}
         </Link>
@@ -116,7 +116,7 @@ const Hero: React.FC<HeroProps> = ({
           to={buttonHref}
           className="contact-item group relative inline-flex h-auto min-h-[44px] w-fit max-w-[560px] cursor-pointer flex-col items-start pb-2"
         >
-          <span className="flex min-h-[44px] items-center gap-[20px] font-['Inter'] text-[clamp(14px,0.85rem+0.2vw,17px)] text-[#FFFFFF]">
+          <span className="flex min-h-[44px] items-center gap-[20px] font-inter text-[clamp(14px,0.85rem+0.2vw,17px)] text-[#FFFFFF]">
             <div className="contact-text-wrapper relative overflow-hidden h-[1.2em]">
               <div className="contact-text-inner flex flex-col transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:-translate-y-1/2">
                 <span className="whitespace-nowrap font-normal leading-[1.2em]">{t(buttonText)}</span>
@@ -143,8 +143,8 @@ const Hero: React.FC<HeroProps> = ({
             </div>
             <div className="contact-text-wrapper relative overflow-hidden h-[1.2em]">
               <div className="contact-text-inner flex flex-col transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:-translate-y-1/2">
-                <p className="whitespace-nowrap text-[clamp(14px,0.85rem+0.2vw,18px)] font-['Inter'] font-normal leading-[1.2em] text-[#FFFFFF]">{phoneValue}</p>
-                <p className="whitespace-nowrap text-[clamp(14px,0.85rem+0.2vw,18px)] font-['Inter'] font-medium leading-[1.2em] text-[#FFFFFF]">{phoneValue}</p>
+                <p className="whitespace-nowrap text-[clamp(14px,0.85rem+0.2vw,18px)] font-inter font-normal leading-[1.2em] text-[#FFFFFF]">{phoneValue}</p>
+                <p className="whitespace-nowrap text-[clamp(14px,0.85rem+0.2vw,18px)] font-inter font-medium leading-[1.2em] text-[#FFFFFF]">{phoneValue}</p>
               </div>
             </div>
             <span className="absolute bottom-0 left-0 h-[1px] w-full bg-[#ECECEC]/40 transition-colors duration-500 group-hover:bg-transparent" />
@@ -159,8 +159,8 @@ const Hero: React.FC<HeroProps> = ({
             </div>
             <div className="contact-text-wrapper relative overflow-hidden h-[1.2em]">
               <div className="contact-text-inner flex flex-col transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:-translate-y-1/2">
-                <p className="whitespace-nowrap text-[clamp(14px,0.85rem+0.2vw,18px)] font-['Inter'] font-normal leading-[1.2em] text-[#FFFFFF]">{emailValue}</p>
-                <p className="whitespace-nowrap text-[clamp(14px,0.85rem+0.2vw,18px)] font-['Inter'] font-medium leading-[1.2em] text-[#FFFFFF]">{emailValue}</p>
+                <p className="whitespace-nowrap text-[clamp(14px,0.85rem+0.2vw,18px)] font-inter font-normal leading-[1.2em] text-[#FFFFFF]">{emailValue}</p>
+                <p className="whitespace-nowrap text-[clamp(14px,0.85rem+0.2vw,18px)] font-inter font-medium leading-[1.2em] text-[#FFFFFF]">{emailValue}</p>
               </div>
             </div>
             <span className="absolute bottom-0 left-0 h-[1px] w-full bg-[#ECECEC]/40 transition-colors duration-500 group-hover:bg-transparent" />

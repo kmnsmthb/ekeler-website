@@ -75,13 +75,13 @@ const ProductSpecifications: React.FC<ProductSpecificationsProps> = ({ data }) =
               {(data.shortDescription || data.description) && (
                 <div className="grid grid-cols-1 gap-y-5 px-4 pt-6 mb-6 sm:px-6">
                   {data.shortDescription && (
-                    <p className="font-['Inter'] text-[14px] font-normal leading-[22px] tracking-[-0.02em] text-white/80">
+                    <p className="font-inter text-[14px] font-normal leading-[22px] tracking-[-0.02em] text-white/80">
                       {data.shortDescription}
                     </p>
                   )}
                   {data.description && (
                     <div className="max-h-[180px] overflow-y-auto">
-                      <p className="font-['Inter'] text-[16px] font-normal leading-[24px] tracking-[-0.02em] text-white">
+                      <p className="font-inter text-[16px] font-normal leading-[24px] tracking-[-0.02em] text-white">
                         {descWords.length > 12 && !descExpanded
                           ? descWords.slice(0, 12).join(' ')
                           : data.description}

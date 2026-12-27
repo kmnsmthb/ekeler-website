@@ -51,7 +51,7 @@ export const ContactPage: React.FC = () => {
           <div className="flex flex-col gap-16 mt-5 w-full min-w-0 lg:w-1/2 md:gap-20">
             <div className="flex flex-col gap-8">
               <div className="flex flex-row gap-4 justify-between items-start mb-[10px] mt-[5px]">
-                <span className="w-fit shrink-0 rounded-full border border-neutral-300 px-4 py-1.5 font-['Inter'] text-xs font-medium tracking-wide text-neutral-600 ml-0 lg:ml-[-35px]">
+                <span className="w-fit shrink-0 rounded-full border border-neutral-300 px-4 py-1.5 font-inter text-xs font-medium tracking-wide text-neutral-600 ml-0 lg:ml-[-35px]">
                   {t.eyebrow}
                 </span>
                 <img
@@ -68,7 +68,7 @@ export const ContactPage: React.FC = () => {
                 />
               </div>
 
-              <h1 className="max-w-[400px] mt-[94px] whitespace-pre-line break-words font-['Inter'] text-[26px] font-normal leading-[34px] text-[#1B1D20] sm:text-[32px] sm:leading-[42px] lg:text-[40px] lg:leading-[48px] xl:max-w-[600px]">
+              <h1 className="max-w-[400px] mt-[94px] whitespace-pre-line break-words font-inter text-[26px] font-normal leading-[34px] text-[#1B1D20] sm:text-[32px] sm:leading-[42px] lg:text-[40px] lg:leading-[48px] xl:max-w-[600px]">
                 {t.title}
               </h1>
             </div>

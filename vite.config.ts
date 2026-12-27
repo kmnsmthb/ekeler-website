@@ -36,9 +36,6 @@ export default defineConfig({
           if (id.includes('node_modules/lucide-react/')) {
             return 'vendor-icons'
           }
-          if (id.includes('node_modules/@sanity/') || id.includes('node_modules/sanity/')) {
-            return 'vendor-sanity'
-          }
         },
       },
     },

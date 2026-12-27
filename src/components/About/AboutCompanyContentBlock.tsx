@@ -108,7 +108,7 @@
 // function AboutCompanyContentBlock({
 //   data,
 //   minHeight = 'calc(100dvh - 100px)',
-//   descriptionClassName = "font-['Inter'] font-normal text-[26px] leading-[34px] mb-[30px] sm:text-[20px] sm:leading-[20px] lg:text-[40px] lg:leading-[48px] text-[#1B1D20] max-w-[520px] whitespace-pre-line break-words px-4",
+//   descriptionClassName = "font-inter font-normal text-[26px] leading-[34px] mb-[30px] sm:text-[20px] sm:leading-[20px] lg:text-[40px] lg:leading-[48px] text-[#1B1D20] max-w-[520px] whitespace-pre-line break-words px-4",
 //   stacked = false,
 //   children,
 // }: {
@@ -122,7 +122,7 @@
 
 //   if (!data) {
 //     return (
-//       <div className="text-neutral-600 font-['Inter'] text-sm">
+//       <div className="text-neutral-600 font-inter text-sm">
 //         {t({ ru: 'Контент пока не добавлен.', uz: 'Kontent hali qoʻshilmagan.', eng: 'Content not added yet.' })}
 //       </div>
 //     );
@@ -177,7 +177,7 @@
 
 //         {(data.phone || data.email) && (
 //           <div
-//             className="flex flex-wrap items-center gap-4 md:gap-8 font-['Inter'] font-normal text-[14px] leading-[18px] text-[#1B1D20]"
+//             className="flex flex-wrap items-center gap-4 md:gap-8 font-inter font-normal text-[14px] leading-[18px] text-[#1B1D20]"
 //           >
 //             {data.phone && (
 //               <a
@@ -207,7 +207,7 @@
 
 //         {data.location && (
 //           <div
-//             className="flex items-center gap-2 max-w-[250px] font-['Inter'] font-normal text-[14px] leading-[18px] text-[#1B1D20]"
+//             className="flex items-center gap-2 max-w-[250px] font-inter font-normal text-[14px] leading-[18px] text-[#1B1D20]"
 //           >
 //             <span className="inline-flex items-center justify-center rounded-full border border-[#ECECEC] p-[11px] lg:p-[14px] shrink-0">
 //               <MapPin strokeWidth={1.5} className="w-[9px] h-[9px] lg:w-3 lg:h-3" />
@@ -371,7 +371,7 @@ function HighlightedDescription({
 function AboutCompanyContentBlock({
   data,
   minHeight = 'calc(100dvh - 100px)',
-  descriptionClassName = "font-['Inter'] font-normal text-[26px] leading-[34px] mb-[30px] sm:text-[20px] sm:leading-[20px] lg:text-[40px] lg:leading-[48px] text-[#1B1D20] max-w-[520px] whitespace-pre-line break-words px-4",
+  descriptionClassName = "font-inter font-normal text-[26px] leading-[34px] mb-[30px] sm:text-[20px] sm:leading-[20px] lg:text-[40px] lg:leading-[48px] text-[#1B1D20] max-w-[520px] whitespace-pre-line break-words px-4",
   stacked = false,
   titleAs = 'h1',
   children,
@@ -389,7 +389,7 @@ function AboutCompanyContentBlock({
 
   if (!data) {
     return (
-      <div className="text-neutral-600 font-['Inter'] text-sm">
+      <div className="text-neutral-600 font-inter text-sm">
         {t({ ru: 'Контент пока не добавлен.', uz: 'Kontent hali qoʻshilmagan.', eng: 'Content not added yet.' })}
       </div>
     );
@@ -443,7 +443,7 @@ function AboutCompanyContentBlock({
 
         {(data.phone || data.email) && (
           <div
-            className="flex flex-wrap items-center gap-4 md:gap-8 font-['Inter'] font-normal text-[14px] leading-[18px] text-[#1B1D20]"
+            className="flex flex-wrap items-center gap-4 md:gap-8 font-inter font-normal text-[14px] leading-[18px] text-[#1B1D20]"
           >
             {data.phone && (
               <a
@@ -491,7 +491,7 @@ function AboutCompanyContentBlock({
 
         {data.location && (
           <div
-            className="group flex items-center gap-2 max-w-[250px] font-['Inter'] font-normal text-[14px] leading-[18px] text-[#1B1D20] cursor-pointer"
+            className="group flex items-center gap-2 max-w-[250px] font-inter font-normal text-[14px] leading-[18px] text-[#1B1D20] cursor-pointer"
           >
             <span className="inline-flex items-center justify-center rounded-full border border-[#ECECEC] p-[11px] lg:p-[14px] shrink-0 text-neutral-400">
               <MapPin strokeWidth={1.5} className="w-[9px] h-[9px] lg:w-3 lg:h-3" />

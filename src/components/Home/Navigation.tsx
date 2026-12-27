@@ -84,7 +84,7 @@ const LanguageSelect: React.FC<LanguageSelectProps> = ({ language, onChange, cla
           onClick={() => setIsOpen((v) => !v)}
           aria-label="Language"
           aria-expanded={isOpen}
-          className="flex items-center gap-1 bg-transparent p-0 font-['Inter'] text-[13px] leading-5 text-[#1B1D20] outline-none"
+          className="flex items-center gap-1 bg-transparent p-0 font-inter text-[13px] leading-5 text-[#1B1D20] outline-none"
         >
           {selectedLabel}
           <ChevronDown

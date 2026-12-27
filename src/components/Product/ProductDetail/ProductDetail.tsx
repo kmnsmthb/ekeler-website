@@ -196,10 +196,10 @@ const ProductDetail: React.FC = () => {
               <div className="grid grid-cols-2 gap-x-6 gap-y-5 sm:gap-x-12">
                 {heroFields.map((field, i) => (
                   <div key={i} className="flex min-w-0 flex-col">
-                    <span className="font-['Inter'] text-[14px] font-normal leading-[22px] tracking-[-0.02em] align-middle text-neutral-400">
+                    <span className="font-inter text-[14px] font-normal leading-[22px] tracking-[-0.02em] align-middle text-neutral-400">
                       {field.label || field.key || `${t(fieldLabel)} ${i + 1}`}
                     </span>
-                    <span className="break-words font-['Inter'] text-[16px] font-normal leading-[24px] tracking-[-0.02em] align-middle text-[#1B1D20]">
+                    <span className="break-words font-inter text-[16px] font-normal leading-[24px] tracking-[-0.02em] align-middle text-[#1B1D20]">
                       {field.value || "—"}
                     </span>
                   </div>

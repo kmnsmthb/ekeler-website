@@ -4,7 +4,7 @@
 export type Lang = 'uz' | 'ru' | 'eng';
 
 export const SITE_URL = 'https://ekeler.uz';
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`;
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 export const LANGS: Lang[] = ['uz', 'ru', 'eng'];
 
 /** Uzbek lives at the root; Russian and English under /ru and /en. */

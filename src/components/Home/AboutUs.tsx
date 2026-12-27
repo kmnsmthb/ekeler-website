@@ -150,10 +150,10 @@
 //           <span className="inline-flex items-center gap-6">
 //             <div className="contact-text-wrapper relative overflow-hidden h-[1.2em]">
 //               <div className="contact-text-inner flex flex-col transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:-translate-y-1/2">
-//                 <p className="whitespace-nowrap text-[clamp(14px,0.85rem+0.2vw,17px)] font-['Inter'] font-normal leading-[1.2em] text-[#1B1D20]">
+//                 <p className="whitespace-nowrap text-[clamp(14px,0.85rem+0.2vw,17px)] font-inter font-normal leading-[1.2em] text-[#1B1D20]">
 //                   {buttonLabel}
 //                 </p>
-//                 <p className="whitespace-nowrap text-[clamp(14px,0.85rem+0.2vw,17px)] font-['Inter'] font-medium leading-[1.2em] text-[#1B1D20]">
+//                 <p className="whitespace-nowrap text-[clamp(14px,0.85rem+0.2vw,17px)] font-inter font-medium leading-[1.2em] text-[#1B1D20]">
 //                   {buttonLabel}
 //                 </p>
 //               </div>
@@ -382,10 +382,10 @@ const AboutUs: React.FC<InpusSectionProps> = ({
           <span className="inline-flex items-center gap-6">
             <div className="contact-text-wrapper relative overflow-hidden h-[1.2em]">
               <div className="contact-text-inner flex flex-col transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:-translate-y-1/2">
-                <p className="whitespace-nowrap text-[clamp(14px,0.85rem+0.2vw,17px)] font-['Inter'] font-normal leading-[1.2em] text-[#1B1D20]">
+                <p className="whitespace-nowrap text-[clamp(14px,0.85rem+0.2vw,17px)] font-inter font-normal leading-[1.2em] text-[#1B1D20]">
                   {buttonLabel}
                 </p>
-                <p className="whitespace-nowrap text-[clamp(14px,0.85rem+0.2vw,17px)] font-['Inter'] font-medium leading-[1.2em] text-[#1B1D20]">
+                <p className="whitespace-nowrap text-[clamp(14px,0.85rem+0.2vw,17px)] font-inter font-medium leading-[1.2em] text-[#1B1D20]">
                   {buttonLabel}
                 </p>
               </div>

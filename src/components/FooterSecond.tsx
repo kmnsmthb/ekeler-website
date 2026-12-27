@@ -277,10 +277,10 @@ const FooterSecond: React.FC = () => {
                       <span className="inline-flex items-center gap-2">
                         <div className="relative overflow-hidden h-[1.5em] leading-[1.5em]">
                           <div className="flex flex-col transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:-translate-y-1/2">
-                            <span className="block whitespace-nowrap text-[clamp(14px,0.85rem+0.1vw,15px)] font-['Inter'] font-normal leading-[1.5em] text-[#1B1D20]">
+                            <span className="block whitespace-nowrap text-[clamp(14px,0.85rem+0.1vw,15px)] font-inter font-normal leading-[1.5em] text-[#1B1D20]">
                               {t(ctaText)}
                             </span>
-                            <span className="block whitespace-nowrap text-[clamp(14px,0.85rem+0.1vw,15px)] font-['Inter'] font-medium leading-[1.5em] text-[#E88029]">
+                            <span className="block whitespace-nowrap text-[clamp(14px,0.85rem+0.1vw,15px)] font-inter font-medium leading-[1.5em] text-[#E88029]">
                               {t(ctaText)}
                             </span>
                           </div>

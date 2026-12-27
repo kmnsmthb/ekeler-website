@@ -20,7 +20,7 @@ export const NotFoundPage: React.FC = () => {
 
   const MarqueeCode = React.memo(function MarqueeCode() {
     return (
-      <span className="shrink-0 whitespace-nowrap font-['Inter'] text-[clamp(48px,15vw,212px)] font-normal leading-[1.08] tracking-[-0.04em] text-white/95 sm:whitespace-nowrap">
+      <span className="shrink-0 whitespace-nowrap font-inter text-[clamp(48px,15vw,212px)] font-normal leading-[1.08] tracking-[-0.04em] text-white/95 sm:whitespace-nowrap">
         4
         <img
           src={subtract}
@@ -71,7 +71,7 @@ export const NotFoundPage: React.FC = () => {
         </div>
 
         <p
-          className="font-['Inter'] text-lg font-normal text-white/80"
+          className="font-inter text-lg font-normal text-white/80"
         >
           {t.subtitle}
         </p>
@@ -83,10 +83,10 @@ export const NotFoundPage: React.FC = () => {
           <span className="inline-flex items-center gap-2">
             <div className="contact-text-wrapper relative overflow-hidden h-[1.2em]">
               <div className="contact-text-inner flex flex-col transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:-translate-y-1/2">
-                <p className="whitespace-nowrap text-base font-['Inter'] font-normal leading-[1.2em] text-white">
+                <p className="whitespace-nowrap text-base font-inter font-normal leading-[1.2em] text-white">
                   {t.link}
                 </p>
-                <p className="whitespace-nowrap text-base font-['Inter'] font-medium leading-[1.2em] text-white">
+                <p className="whitespace-nowrap text-base font-inter font-medium leading-[1.2em] text-white">
                   {t.link}
                 </p>
               </div>

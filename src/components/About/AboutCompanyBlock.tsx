@@ -53,7 +53,7 @@
 //   if (!data) return null;
 
 //   const textClass =
-//     "font-['Inter'] font-normal text-[14px] leading-[22px] text-[#1B1D20]";
+//     "font-inter font-normal text-[14px] leading-[22px] text-[#1B1D20]";
 
 //   return (
 //     <div className="flex flex-col gap-12 md:gap-16">
@@ -292,7 +292,7 @@ function AboutCompanyBlock({
   if (!data) return null;
 
   const textClass =
-    "font-['Inter'] font-normal text-[14px] leading-[22px] text-neutral-600";
+    "font-inter font-normal text-[14px] leading-[22px] text-neutral-600";
 
   return (
     <div className="flex flex-col gap-7 md:gap-16">

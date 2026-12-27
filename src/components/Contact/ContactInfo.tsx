@@ -4,7 +4,7 @@
 // import type { AboutCompanyContentData } from "../About/AboutCompanyContentBlock";
 
 // // Responsive: mobilda kichikroq, sm+ da original o'lcham
-// const DESCRIPTION_CLASS = "font-['Inter'] font-normal text-[22px] leading-[30px] sm:text-[28px] sm:leading-[36px] text-[#1B1D20] max-w-[450px] whitespace-pre-line break-words";
+// const DESCRIPTION_CLASS = "font-inter font-normal text-[22px] leading-[30px] sm:text-[28px] sm:leading-[36px] text-[#1B1D20] max-w-[450px] whitespace-pre-line break-words";
 
 // const DEFAULT_CONTENT_DATA: AboutCompanyContentData = {
 //   title: { ru: "КОНТАКТЫ", uz: "KONTAKTLAR", eng: "CONTACTS" },
@@ -89,7 +89,7 @@ import AboutCompanyContentBlock from "../About/AboutCompanyContentBlock";
 import type { AboutCompanyContentData } from "../About/AboutCompanyContentBlock";
 
 // Responsive: mobilda kichikroq, sm+ da original o'lcham
-const DESCRIPTION_CLASS = "font-['Inter'] font-normal text-[22px] leading-[30px] sm:text-[28px] sm:leading-[36px] text-[#1B1D20] max-w-[450px] whitespace-pre-line break-words";
+const DESCRIPTION_CLASS = "font-inter font-normal text-[22px] leading-[30px] sm:text-[28px] sm:leading-[36px] text-[#1B1D20] max-w-[450px] whitespace-pre-line break-words";
 
 const DEFAULT_CONTENT_DATA: AboutCompanyContentData = {
   title: { ru: "КОНТАКТЫ", uz: "KONTAKTLAR", eng: "CONTACTS" },

@@ -166,10 +166,10 @@
 //             <span className="inline-flex gap-6 items-center">
 //               <div className="contact-text-wrapper relative overflow-hidden h-[1.2em]">
 //                 <div className="contact-text-inner flex flex-col transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:-translate-y-1/2">
-//                   <p className="whitespace-nowrap text-[16px] font-['Inter'] font-normal leading-[1.2em] text-[#1B1D20]">
+//                   <p className="whitespace-nowrap text-[16px] font-inter font-normal leading-[1.2em] text-[#1B1D20]">
 //                     {buttonLabel}
 //                   </p>
-//                   <p className="whitespace-nowrap text-[16px] font-['Inter'] font-medium leading-[1.2em] text-[#1B1D20]">
+//                   <p className="whitespace-nowrap text-[16px] font-inter font-medium leading-[1.2em] text-[#1B1D20]">
 //                     {buttonLabel}
 //                   </p>
 //                 </div>
@@ -379,10 +379,10 @@ const ServiceCtaSection: React.FC<ServiceCtaSectionProps> = ({
             <span className="inline-flex gap-2 items-center">
               <div className="relative overflow-hidden h-[1.5em] leading-[1.5em]">
                 <div className="flex flex-col transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:-translate-y-1/2">
-                  <span className="block whitespace-nowrap text-[16px] font-['Inter'] font-normal leading-[1.5em] text-[#1B1D20]">
+                  <span className="block whitespace-nowrap text-[16px] font-inter font-normal leading-[1.5em] text-[#1B1D20]">
                     {buttonLabel}
                   </span>
-                  <span className="block whitespace-nowrap text-[16px] font-['Inter'] font-medium leading-[1.5em] text-[#E88029]">
+                  <span className="block whitespace-nowrap text-[16px] font-inter font-medium leading-[1.5em] text-[#E88029]">
                     {buttonLabel}
                   </span>
                 </div>

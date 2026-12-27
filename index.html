@@ -18,18 +18,15 @@
     <meta property="og:site_name" content="Ekeler" data-static />
     <meta property="og:title" content="Ekeler — Sota karton va qadoqlash yechimlari" data-static />
     <meta property="og:description" content="Ekeler — O'zbekistonda ishlab chiqarilgan sota karton: yengil, mustahkam va qayta ishlanadigan qadoqlash materiali. Istalgan o'lchamda, standart buyurtma 2–3 kunda." data-static />
-    <meta property="og:image" content="https://ekeler.uz/og-image.png" data-static />
+    <meta property="og:image" content="https://ekeler.uz/og-image.jpg" data-static />
     <meta property="og:image:width" content="1200" data-static />
     <meta property="og:image:height" content="630" data-static />
     <meta property="og:url" content="https://ekeler.uz/" data-static />
     <meta name="twitter:card" content="summary_large_image" data-static />
-    <meta name="twitter:image" content="https://ekeler.uz/og-image.png" data-static />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <meta name="twitter:image" content="https://ekeler.uz/og-image.jpg" data-static />
     <link rel="dns-prefetch" href="https://api.ekeler.uz" />
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" /></noscript>
+    <!-- Home page photo, fetched before the app's code runs (the edge worker drops this on other pages). -->
+    <link rel="preload" as="image" href="/src/assets/Home_hero_bg.webp" fetchpriority="high" data-home-only />
   </head>
   <body>
     <div id="root"></div>

@@ -7,8 +7,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        manrope: ['Manrope', 'sans-serif'],
-        inter: ['Inter', 'sans-serif'],
+        // Self-hosted Inter (see main.tsx); the fallback is Arial resized to Inter's measurements, so text doesn't jump when Inter arrives.
+        inter: ['"Inter Variable"', '"Inter Fallback"', 'Arial', 'sans-serif'],
       },
       colors: {
         orange: '#E88029',

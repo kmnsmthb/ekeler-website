@@ -1,10 +1,20 @@
+/* Stand-in for Inter while it loads: Arial (or its metric twin Liberation Sans) scaled to Inter's size and line metrics. */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Helvetica Neue'), local('Helvetica');
+  ascent-override: 90.49%;
+  descent-override: 22.56%;
+  line-gap-override: 0%;
+  size-adjust: 107.06%;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   * {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Inter Variable', 'Inter Fallback', Arial, sans-serif;
   }
 
   /* Responsive: root darajada gorizontal scrollni butunlay yo'q qilamiz */
@@ -26,7 +36,7 @@
   }
 
   body {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Inter Variable', 'Inter Fallback', Arial, sans-serif;
   }
 
   /* Responsive: media elementlar hech qachon konteynerdan chiqib ketmasin */

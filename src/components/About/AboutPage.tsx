@@ -10,7 +10,7 @@ import type { AboutCompanyFeatureData } from './AboutFeatures';
 import AboutCompanyFeature from './AboutFeatures';
 
 import aboutMainImg from '../../assets/home_about_first_img.jpg';
-import aboutContentImg from '../../assets/about_first.png';
+import aboutContentImg from '../../assets/about_first.webp';
 import block370_1 from '../../assets/about_second.jpg';
 import block370_2 from '../../assets/about_sird.jpg';
 import block350_1 from '../../assets/about_four.jpg';
@@ -201,7 +201,7 @@ function AboutPage({
 
   if (!imageData && !contentData && !blockData && !featureData) {
     return (
-      <div className="max-w-[1440px] mx-auto px-4 md:px-8 py-24 text-center text-neutral-600 font-['Inter']">
+      <div className="max-w-[1440px] mx-auto px-4 md:px-8 py-24 text-center text-neutral-600 font-inter">
         {t({ ru: 'Контент пока не добавлен. Создайте документы «About Company» в админке.', uz: 'Kontent hali qoʻshilmagan. Adminkada «About Company» hujjatlarini yarating.', eng: 'Content not added yet. Create «About Company» documents in the admin.' })}
       </div>
     );

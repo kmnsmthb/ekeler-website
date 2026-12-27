@@ -10,6 +10,7 @@
  *   - crawlers also get the page's text in the HTML
  *   - unknown pages answer 404
  *   - /sitemap.xml lists every page in every language, products and articles included, built live
+ *   - /llms.txt describes the company and links its pages for AI agents (https://llmstxt.org), built live
  *
  * Page names, titles and business details come from src/seo/site.ts, shared with the React app.
  */
@@ -77,6 +78,7 @@ export default {
 
     const pathname = url.pathname;
     if (pathname === '/sitemap.xml') return sitemap(env, ctx);
+    if (pathname === '/llms.txt') return llmsTxt(env, ctx);
 
     // Files (scripts, images, robots.txt …) are served as they are.
     if (/\.[a-z0-9]{2,5}$/i.test(pathname) && !REDIRECTS[pathname]) return env.ASSETS.fetch(req);
@@ -571,6 +573,8 @@ function render(shell: Response, page: Page, lang: Lang, bot: boolean, req: Requ
     .on('html', { element: (el: any) => el.setAttribute('lang', HREFLANG[lang]) })
     .on('[data-static]', { element: (el: any) => el.remove() })
     .on('link[rel="alternate"][hreflang]', { element: (el: any) => el.remove() })
+    // The home photo preload only helps the home page.
+    .on('link[data-home-only]', { element: (el: any) => (page.path === '/' && page.status === 200 ? el.removeAttribute('data-home-only') : el.remove()) })
     .on('head', { element: (el: any) => el.append(head, { html: true }) });
   if (bot) rewriter = rewriter.on('#root', { element: (el: any) => el.setInnerContent(crawlerBody(page, lang), { html: true }) });
 
@@ -632,6 +636,49 @@ async function sitemap(env: Env, ctx: Ctx): Promise<Response> {
   xml += '</urlset>\n';
   return new Response(xml, {
     headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600' },
+  });
+}
+
+/* ───────────────────────── llms.txt ───────────────────────── */
+
+/** A Markdown summary for AI agents, following https://llmstxt.org: title, short summary, then sections of links. */
+async function llmsTxt(env: Env, ctx: Ctx): Promise<Response> {
+  const [products, posts] = await Promise.all([
+    api<Row[]>('/api/v1/products?page=0&size=200', env, ctx),
+    api<Row[]>('/api/v1/posts?page=0&size=200', env, ctx),
+  ]);
+  const en = (p: string) => localizedUrl('eng', p);
+  const line = (title: string, url: string, note?: string) => `- [${title.replace(/[[\]]/g, '')}](${url})${note ? `: ${note.replace(/\s+/g, ' ').trim()}` : ''}`;
+  const out: string[] = [
+    '# Ekeler',
+    '',
+    '> Ekeler makes honeycomb board (sota karton / сотовый картон) in Tashkent, Uzbekistan: a light, strong, recyclable paper packaging material used instead of wood, plywood and foam to pack and protect goods in logistics, furniture making, construction and the automotive industry. Panels are cut to any size; standard orders are ready in 2–3 days.',
+    '',
+    `The site is available in Uzbek (${localizedUrl('uz', '/')}), Russian (${localizedUrl('ru', '/')}) and English (${en('/')}); the links below are the English versions. To ask for a price, use the contact page or call ${BUSINESS.phoneLabel}, email ${BUSINESS.email}. Address: ${BUSINESS.street.eng}, ${BUSINESS.city.eng}.`,
+    '',
+    '## Pages',
+    '',
+    ...['/', '/products', '/industries', '/about', '/blog', '/contact-us'].map((p) => line(PAGES[p].name.eng, en(p), PAGES[p].description.eng)),
+  ];
+  if (products?.length) {
+    out.push('', '## Products', '');
+    for (const p of products) out.push(line(pick(p, 'title', 'eng'), en(productPath(p)), pick(p, 'short_description', 'eng')));
+  }
+  if (posts?.length) {
+    out.push('', '## Articles', '');
+    for (const p of posts) out.push(line(pick(p, 'title', 'eng'), en(`/blog/${p.slug}`), pick(p, 'excerpt', 'eng')));
+  }
+  out.push(
+    '',
+    '## Optional',
+    '',
+    line('Sitemap', `${SITE_URL}/sitemap.xml`, 'every page in all three languages'),
+    line(PAGES['/privacy-policy'].name.eng, en('/privacy-policy')),
+    line(PAGES['/terms-of-use'].name.eng, en('/terms-of-use')),
+    '',
+  );
+  return new Response(out.join('\n'), {
+    headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=3600' },
   });
 }
 
